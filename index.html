@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sofitel Abidjan Hôtel Ivoire</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap">
+<style>
+:root{--gold:#B08D44;--gold2:#c9a55a;--ink:#0b1014;--cream:#f4efe6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);font-family:Inter,system-ui,sans-serif;color:#fff}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,12,16,.82) 0%,rgba(8,12,16,.5) 38%,rgba(8,12,16,.08) 72%),linear-gradient(180deg,rgba(8,12,16,.6) 0%,rgba(8,12,16,0) 24%)}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,3.5vw,48px);position:relative;z-index:5}
+.brand{display:block;line-height:0}
+.brand img{height:46px;width:auto;display:block}
+nav{display:flex;align-items:center;gap:30px}
+nav a{color:#fff;text-decoration:none;font-size:15px;padding:6px 0;border-bottom:1.5px solid transparent;transition:color .2s,border-color .2s}
+nav a:hover{color:var(--gold2)}
+nav a.on{color:var(--gold2);border-color:var(--gold)}
+.btn{display:inline-block;font:600 15px Inter,sans-serif;color:#fff;text-decoration:none;border:0;cursor:pointer;background:var(--gold);padding:14px 26px;border-radius:6px;transition:background .2s,transform .2s}
+.btn:hover{background:var(--gold2);transform:translateY(-1px)}
+nav a.btn{padding:12px 24px;border:0}
+nav a.btn:hover{color:#fff}
+.btn.ghost{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85);backdrop-filter:blur(6px)}
+.btn.ghost:hover{background:rgba(255,255,255,.2)}
+.burger{display:none;background:none;border:0;padding:8px;cursor:pointer;color:#fff}
+.burger span{display:block;width:26px;height:2px;background:#fff;margin:6px 0;transition:transform .25s,opacity .25s}
+.content{flex:1;display:flex;flex-direction:column;justify-content:center;padding:30px clamp(20px,7.5vw,110px)}
+h1{font:500 clamp(42px,6.2vw,88px)/1.08 "Playfair Display",Georgia,serif;margin:0;letter-spacing:-.01em}
+.foot{position:relative;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(20px,5vw,70px) 28px}
+.soc{display:flex;gap:22px}
+.soc a{color:#fff;display:block;opacity:.9;transition:color .2s,opacity .2s}
+.soc a:hover{color:var(--gold2);opacity:1}
+.soc svg{width:22px;height:22px;fill:currentColor;display:block}
+.mouse{position:absolute;left:50%;bottom:26px;width:20px;height:34px;border:1.5px solid #fff;border-radius:12px;transform:translateX(-50%);opacity:.9}
+.mouse::after{content:"";position:absolute;left:50%;top:6px;width:2px;height:6px;margin-left:-1px;background:#fff;border-radius:2px;animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+@media(max-width:960px){
+ .burger{display:block;position:relative;z-index:6}
+ nav{position:absolute;top:100%;left:16px;right:16px;flex-direction:column;align-items:stretch;gap:4px;padding:16px;border-radius:14px;background:rgba(11,16,20,.94);backdrop-filter:blur(14px);display:none}
+ nav.open{display:flex}
+ nav a{padding:12px 6px;border-bottom:0}
+ nav a.on{border:0}
+ nav a.btn{text-align:center;margin-top:6px}
+ .burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+ .burger.open span:nth-child(2){opacity:0}
+ .burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+ .hero::before{background:linear-gradient(180deg,rgba(8,12,16,.7),rgba(8,12,16,.45) 55%,rgba(8,12,16,.7))}
+   .mouse{display:none}
+}
+@media(prefers-reduced-motion:reduce){.mouse::after{animation:none;opacity:1}.btn{transition:none}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <img src="image/aja_p_4555-02_11by5.webp" alt="Piscine et façade de l’hôtel Sofitel Abidjan Hôtel Ivoire">
+  <header>
+    <a class="brand" href="#accueil" aria-label="Sofitel – Accueil"><img src="image/logo.png" alt="Sofitel"></a>
+    <button class="burger" id="bg" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav id="menu" aria-label="Navigation principale">
+      <a class="on" href="#accueil">Accueil</a>
+      <a href="#chambres">Chambres &amp; Suites</a>
+      <a href="#restaurants">Restaurants</a>
+      <a href="#spa">Spa &amp; Bien-être</a>
+      <a href="#contacts">Contacts</a>
+      <a href="#connexion">Connexion</a>
+      <a class="btn" href="#reserver">Réserver</a>
+    </nav>
+  </header>
+
+  <div class="content">
+    <h1>Sofitel<br>Hôtel Ivoire</h1>
+  </div>
+
+
+  <div class="foot">
+    
+    <span class="mouse" aria-hidden="true"></span>
+  </div>
+</section>
+<script>
+(function(){
+var bg=document.getElementById('bg'),mn=document.getElementById('menu');
+bg.addEventListener('click',function(){var o=mn.classList.toggle('open');bg.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)});
+})();
+</script>
+</body>
+</html>
