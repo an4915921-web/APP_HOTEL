@@ -9,8 +9,9 @@ exiger_role(['client', 'réceptionniste', 'administrateur']);
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Accueil</title>
     <link rel="stylesheet" href="css/connexion.css">
+    <link rel="stylesheet" href="css/barre.css">
 </head>
-<body>
+<body class="barre-pied">
     <main class="panneau">
         <img class="logo" src="image/logo-symbole.png" alt="Logo">
         <h1>Bienvenue <?= e($_SESSION['prenom']) ?></h1>

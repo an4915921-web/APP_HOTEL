@@ -7,8 +7,8 @@ $clients = array_filter($comptes_demo, fn($c) => $c['role'] === 'client');
 <!DOCTYPE html>
 <html lang="fr">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Réception</title><link rel="stylesheet" href="css/connexion.css"></head>
-<body>
+<title>Réception</title><link rel="stylesheet" href="css/connexion.css"><link rel="stylesheet" href="css/barre.css"></head>
+<body class="barre-pied">
 <main class="panneau large">
     <img class="logo" src="image/logo-symbole.png" alt="Logo">
     <h1>Réception</h1>
