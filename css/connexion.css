@@ -19,7 +19,7 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 6px;
 }
-.logo { width: 190px; max-width: 100%; background: #fff; }
+.logo { width: 110px; }
 form { display: flex; flex-direction: column; text-align: left; }
 input {
     width: 100%;
@@ -35,3 +35,5 @@ button { font: inherit; padding: 10px; border: 0; cursor: pointer; }
 a { color: #f3d98a; margin: 14px 0; }
 .valider { background: #fff; color: #111; }
 .valider:hover { background: #f3d98a; }
+.panneau.large { max-width: 640px; overflow-wrap: anywhere; }
+select { padding: 10px; margin-bottom: 6px; }

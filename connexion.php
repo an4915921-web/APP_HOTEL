@@ -28,7 +28,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['prenom'] = $compte['prenom'];
                 $_SESSION['role'] = $compte['role'];
                 $_SESSION['activite'] = time();
-                header('Location: accueil.php');
+                                $pages = ['administrateur' => 'espace_admin.php',
+                          'réceptionniste' => 'espace_reception.php'];
+                header('Location: ' . ($pages[$compte['role']] ?? 'accueil.php'));
                 exit;
             }
             $erreur = 'E-mail ou mot de passe incorrect.';
@@ -49,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
     <main class="panneau">
-        <img class="logo" src="image/logo.jpg" alt="Logo de l’hôtel">
+        <img class="logo" src="image/logo-symbole.png" alt="Logo">
         <h1>Connexion</h1>
 
         <?php if ($erreur): ?>
@@ -69,6 +71,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <a href="connexion.php?oubli=1">Mot de passe oublié ?</a>
             <button type="submit" class="valider">Se connecter</button>
         </form>
+        <?php if (isset($_GET['inscrit'])): ?>
+    <p>Compte créé. Connectez-vous.</p>
+<?php endif; ?>
+<p><a href="inscription.php">Créer un compte</a></p>
     </main>
     <script>
         const champ = document.getElementById('mot_de_passe');
