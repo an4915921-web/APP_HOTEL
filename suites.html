@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suites – Sofitel Abidjan Hôtel Ivoire</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap">
+<style>
+@property --i{syntax:"<number>";inherits:true;initial-value:1}
+:root{--gold:#A99482;--gold2:#A99482;--goldd:#000;--ink:#000;--ink2:#000;--muted:#000;--ivory:#F4EFE7;--line:rgba(169,148,130,.3);
+--card:#F4EFE7;--sh:0 0 0 1px rgba(169,148,130,.6),0 8px 24px rgba(169,148,130,.12);
+box-sizing:border-box}
+*{box-sizing:border-box}
+:root{--pw:72px;--bulge:34px;--amp:6px;--btn:64px}
+@media(max-width:719px){:root{--pw:20px;--bulge:10px;--amp:3px;--btn:46px}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--ink);font-family:Inter,system-ui,sans-serif;font-weight:400;line-height:1.5;
+ padding:env(safe-area-inset-top,0px) 0 calc(150px + env(safe-area-inset-bottom,0px));
+ background:
+  radial-gradient(1100px 520px at 50% -8%,#F4EFE7,transparent 70%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .663 0 0 0 0 .58 0 0 0 0 .51 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+  var(--ivory)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+body{padding-left:calc(var(--pw) + var(--bulge) + var(--amp) + 8px);padding-right:calc(var(--pw) + var(--bulge) + var(--amp) + 8px)}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #DBC5A5;outline-offset:3px}
+
+/* En-tête */
+.top{position:relative;text-align:center;padding-top:clamp(22px,4vw,40px)}
+.logo{display:inline-block;line-height:0;position:relative;z-index:45}
+.logo img{height:clamp(52px,7vw,76px);width:auto}
+h1{font:500 clamp(40px,6vw,64px)/1.1 "Playfair Display",Georgia,serif;margin:clamp(18px,3vw,32px) 0 0;letter-spacing:-.005em}
+.sub{font-weight:300;font-size:clamp(16px,2.2vw,23px);color:var(--ink2);margin:14px auto 0;max-width:560px}
+
+/* Sélection */
+.pick{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:clamp(26px,4vw,44px)}
+.cats{display:contents}
+.cat{background:var(--card);border:0;border-radius:14px;box-shadow:var(--sh);padding:14px 24px;min-width:128px;text-align:center;cursor:pointer;transition:box-shadow .3s,background .3s,transform .3s}
+.cat:hover{transform:translateY(-1px)}
+.cat b{display:block;font-weight:600;font-size:clamp(17px,2vw,22px);line-height:1.25}
+.cat small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.cat[aria-pressed="true"]{background:#DBC5A5;box-shadow:0 8px 24px rgba(169,148,130,.3),inset 0 0 0 1.5px var(--gold)}
+.cat[aria-pressed="true"] small{color:#000}
+.cat:not([aria-pressed="true"]):hover{box-shadow:0 0 0 2px #A99482,0 8px 24px rgba(169,148,130,.12)}
+.chip:not([aria-pressed="true"]):hover{box-shadow:inset 0 0 0 1.5px #A99482}
+.cat[aria-pressed="true"] b{color:#000}
+.rating{background:var(--card);border-radius:14px;box-shadow:var(--sh);padding:14px 26px;display:flex;align-items:center;gap:12px;font-size:16px}
+.rating svg{width:20px;height:20px;stroke:#DBC5A5;stroke-width:1.6;fill:none}
+.rating svg.f{fill:#DBC5A5}
+.rating .st{display:flex;gap:2px}
+.rating b{font-size:22px;font-weight:600}
+.rating .none{color:var(--muted);font-size:15px}
+
+/* Deux colonnes */
+.main-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr);gap:clamp(16px,2vw,24px);margin-top:clamp(30px,4.5vw,52px);align-items:start}
+.big{position:relative;margin:0;aspect-ratio:590/400;border-radius:10px;overflow:hidden;background:#A99482;box-shadow:0 12px 32px rgba(169,148,130,.2)}
+.big img,.th img{display:block;width:100%;height:100%;object-fit:cover}
+.big img{transition:opacity .2s ease;cursor:zoom-in}
+.big img.fade{opacity:0}
+.miss{display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px;color:var(--goldd);
+ background:linear-gradient(135deg,#DBC5A5,#A99482)}
+.miss svg{width:38px;height:38px;stroke:currentColor;stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.miss b{font:500 17px "Playfair Display",Georgia,serif}
+.miss code{font-size:12px;color:var(--muted);word-break:break-all}
+.missing img{display:none}
+.missing .miss{display:flex}
+.allph{position:absolute;left:16px;bottom:16px;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:rgba(169,148,130,.9);color:#000;cursor:pointer;backdrop-filter:blur(4px);transition:background .2s,transform .2s}
+.allph:hover{background:rgba(169,148,130,1);transform:scale(1.06)}
+.allph svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.thumbs{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:clamp(8px,1.6vw,14px);margin-top:14px}
+.th{position:relative;padding:0;border:0;border-radius:8px;overflow:hidden;aspect-ratio:190/105;cursor:pointer;background:#A99482;box-shadow:0 6px 16px rgba(169,148,130,.18);transition:box-shadow .25s,transform .25s}
+.th:hover{transform:translateY(-1px)}
+.th .miss{gap:0;padding:4px}.th .miss svg{width:24px;height:24px}.th .miss b,.th .miss code{display:none}
+.th[aria-current="true"]{box-shadow:0 0 0 2.5px var(--gold),0 6px 16px rgba(169,148,130,.18)}
+.cap{margin-top:18px}
+.cap h2{font:500 clamp(24px,3vw,30px)/1.2 "Playfair Display",Georgia,serif;margin:0}
+.cap p{margin:8px 0 0;color:var(--ink2);font-weight:300;font-size:16.5px;max-width:62ch}
+.cap .acc{display:inline-block;margin-top:8px;font-size:13px;color:var(--goldd)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:0;min-height:40px;padding:0 16px;border-radius:999px;background:#F4EFE7;box-shadow:inset 0 0 0 1px rgba(169,148,130,.4);font-size:14px;cursor:pointer;transition:background .25s,box-shadow .25s}
+.chip[aria-pressed="true"]{background:#DBC5A5;box-shadow:inset 0 0 0 1.5px var(--gold);color:#000;font-weight:500}
+
+/* Panneau de réservation */
+.panel{background:#F4EFE7;border-radius:14px;box-shadow:0 0 0 1px rgba(169,148,130,.7),0 12px 34px rgba(169,148,130,.16);overflow:hidden}
+.p-form{padding:clamp(20px,2.4vw,28px)}
+.p-form h2{font:500 clamp(24px,2.6vw,29px)/1.2 "Playfair Display",Georgia,serif;margin:0 0 20px}
+.fld{position:relative;display:block;height:52px;margin-bottom:14px;border-radius:8px;background:#F4EFE7;box-shadow:inset 0 0 0 1px rgba(169,148,130,.45)}
+.fld input,.fld select{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;padding:0 46px 0 16px;font:500 16px Inter,sans-serif;color:var(--ink);appearance:none;-webkit-appearance:none;border-radius:8px;cursor:pointer}
+.fld input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.fld input:invalid:not(:focus){color:transparent}
+.fld input:invalid:not(:focus)::-webkit-datetime-edit{color:transparent}
+.fld .ph{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-weight:500;font-size:16px;pointer-events:none}
+.fld input:focus~.ph,.fld input:valid~.ph{display:none}
+.fld .ic{position:absolute;right:15px;top:50%;width:20px;height:20px;margin-top:-10px;stroke:var(--ink2);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.go{display:block;width:100%;min-height:56px;margin-top:22px;border:0;border-radius:999px;cursor:pointer;font:600 18px Inter,sans-serif;color:#000;
+ background:#DBC5A5;box-shadow:0 7px 16px rgba(169,148,130,.35);transition:transform .2s,box-shadow .2s,filter .2s}
+.go:hover{transform:translateY(-1px);background:#F4EFE7;color:#000}
+.notice{color:#000;display:none;margin-top:18px;padding:14px 16px;border-radius:8px;background:rgba(169,148,130,.1);border-left:3px solid var(--gold);font-size:14.5px;line-height:1.55}
+.notice.on{display:block}
+.notice.err{background:rgba(219,197,165,.2);border-left-color:#DBC5A5}
+.notice p{margin:0 0 8px}.notice p:last-child{margin:0}
+.notice a{color:var(--goldd);font-weight:500;overflow-wrap:anywhere}
+.coord{margin-top:20px;padding:18px 18px 16px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(169,148,130,.7);scroll-margin:24px 0 120px;outline:none}
+.coord h3{margin:0 0 12px;font:500 19px/1.2 "Playfair Display",Georgia,serif;color:#000}
+.coord-list{margin:0;display:grid;gap:12px}
+.coord-list div{display:grid;gap:2px}
+.coord-list dt{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(0,0,0,.62)}
+.coord-list dd{margin:0;font-size:16px;line-height:1.45;color:#000;overflow-wrap:anywhere}
+.coord-list a{color:#000;font-weight:500;text-decoration:underline;text-decoration-color:#A99482;text-underline-offset:3px}
+.coord-empty{margin:0;font-size:14px;font-style:italic;color:rgba(0,0,0,.58)}
+.coord.has .coord-empty{display:none}
+.coord:not(.has) .coord-list{display:none}
+.coord.flash{animation:coordflash 1.6s ease}
+@keyframes coordflash{0%{background:rgba(219,197,165,.75);box-shadow:inset 0 0 0 1px rgba(169,148,130,.7),0 0 0 0 rgba(219,197,165,.9)}100%{background:rgba(219,197,165,0);box-shadow:inset 0 0 0 1px rgba(169,148,130,.7),0 0 0 14px rgba(219,197,165,0)}}
+@media(prefers-reduced-motion:reduce){.coord.flash{animation:none;box-shadow:inset 0 0 0 2px #A99482}}
+.p-facts{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;padding:22px clamp(20px,2.4vw,28px);border-top:1px solid var(--line);background:transparent}
+.fact{display:flex;align-items:center;gap:10px;font-size:15.5px;line-height:1.3;min-width:0}
+.fact svg{flex:none;width:26px;height:26px;stroke:var(--goldd);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* Équipements */
+.amen{margin-top:clamp(46px,6vw,76px)}
+.amen h2{display:flex;align-items:center;gap:clamp(14px,3vw,30px);margin:0 0 clamp(26px,3.5vw,40px);font:500 clamp(26px,3.4vw,40px)/1.2 "Playfair Display",Georgia,serif;text-align:center}
+.amen h2::before,.amen h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 28px;padding:0 clamp(0px,2vw,24px)}
+.am{display:flex;align-items:center;gap:16px;font-size:clamp(16px,1.6vw,19px);font-weight:300;line-height:1.3}
+.am i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:9px;box-shadow:inset 0 0 0 1.5px rgba(169,148,130,.5);font-style:normal}
+.am svg{width:24px;height:24px;stroke:var(--ink2);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.anote{margin:30px auto 0;max-width:62ch;text-align:center;font-size:14px;color:var(--muted)}
+.anote a{color:var(--goldd)}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink2);font-weight:300}
+
+/* Galerie */
+dialog#gal{border:0;padding:0;background:transparent;width:min(1000px,94vw);max-width:none;max-height:92vh;color:#000;overflow:visible}
+dialog#gal::backdrop{background:rgba(169,148,130,.93)}
+.gv{position:relative;aspect-ratio:16/10;max-height:78vh;margin:0 auto;border-radius:12px;overflow:hidden;background:#A99482}
+.gv{touch-action:none;user-select:none;-webkit-user-select:none}
+.gv img{width:100%;height:100%;object-fit:contain;display:block;transform-origin:center;transition:transform .18s ease;cursor:zoom-in;-webkit-user-drag:none}
+.gv.drag img{transition:none;cursor:grabbing}
+.gv.zoomed img{cursor:grab}
+.gz{position:absolute;top:12px;left:12px;display:flex;gap:8px;z-index:2}
+.gz button{width:44px;height:44px;border:0;border-radius:50%;background:rgba(244,239,231,.94);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.gz svg{width:21px;height:21px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.gv.missing img{display:none}
+.gb{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;border:0;border-radius:50%;background:rgba(244,239,231,.94);cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.gb svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.gb.p{left:12px}.gb.n{right:12px}
+.gx{position:absolute;top:-52px;right:0;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:rgba(244,239,231,.96);color:var(--ink);font-weight:500;cursor:pointer}
+.gc{text-align:center;margin-top:12px;font-size:14px;color:#000}
+
+
+/* Transition : volet courbe plaqué sur le bord de la page + bouton doré (page Suites uniquement) */
+.big{touch-action:pan-y}
+.cur{position:fixed;left:0;top:0;width:100%;height:100%;z-index:40;pointer-events:none;overflow:visible;filter:drop-shadow(-8px 0 14px rgba(169,148,130,.3))}
+.cur path{fill:#A99482}
+.dot{position:fixed;left:0;top:0;z-index:41;width:var(--btn);height:var(--btn);margin:calc(var(--btn) / -2) 0 0 calc(var(--btn) / -2);padding:0;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;will-change:transform;
+ background:#DBC5A5;box-shadow:0 8px 18px rgba(169,148,130,.5),0 0 0 6px rgba(169,148,130,.35)}
+.dot svg{width:calc(var(--btn) * .38);height:calc(var(--btn) * .38);stroke:#000;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+body.busy .dot{pointer-events:none}
+
+/* Barre d'icônes en bas */
+.tabbar{position:fixed;left:0;right:0;bottom:0;margin:0 auto;width:100%;z-index:50;padding-bottom:env(safe-area-inset-bottom,0px);
+ filter:drop-shadow(0 -6px 18px rgba(169,148,130,.25));transition:--i .55s cubic-bezier(.65,0,.25,1)}
+.tb-bg{position:absolute;inset:0;background:#F4EFE7;border-radius:26px 26px 0 0;
+ -webkit-mask:radial-gradient(circle at calc((var(--i) + .5) * 100% / 6) 6px,transparent 37px,#000 38.5px);
+ mask:radial-gradient(circle at calc((var(--i) + .5) * 100% / 6) 6px,transparent 37px,#000 38.5px)}
+.tb-bubble{position:absolute;top:-23px;left:calc((var(--i) + .5) * 100% / 6);width:58px;height:58px;margin-left:-29px;border-radius:50%;
+ background:#DBC5A5;box-shadow:0 6px 14px rgba(169,148,130,.4)}
+.tb-list{position:relative;display:flex;height:64px}
+.tb-list a{flex:1;position:relative;display:flex;align-items:center;justify-content:center;color:#000;text-decoration:none;-webkit-tap-highlight-color:transparent;border-radius:14px}
+.tb-ico{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .55s cubic-bezier(.65,0,.25,1),color .3s}
+.tb-list a:hover .tb-ico{color:var(--gold)}
+.tb-list a[aria-current="page"] .tb-ico{transform:translateY(-26px);color:#000}
+.tb-lab{position:absolute;left:-8px;right:-8px;bottom:7px;text-align:center;white-space:nowrap;font:500 10.5px Inter,sans-serif;letter-spacing:.02em;color:#000;opacity:0;transform:translateY(4px);transition:opacity .35s ease,transform .35s ease}
+.tb-list a[aria-current="page"] .tb-lab{opacity:1;transform:none;transition-delay:.2s}
+@media(min-width:760px){.tabbar{width:min(560px,calc(100% - 40px))}}
+
+/* Responsive */
+@media(max-width:899px){
+ .main-grid{grid-template-columns:1fr}
+ .agrid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:719px){
+ .pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+ .cats{display:contents}
+ .cat{min-width:0;padding:12px 6px}
+ .cat b{font-size:15.5px}.cat small{font-size:12px}
+ .rating{grid-column:1/-1;justify-content:center;padding:14px 16px}
+ .allph{left:10px;bottom:10px}
+ .p-facts{grid-template-columns:1fr 1fr}
+}
+@media(max-width:559px){.agrid{grid-template-columns:1fr;gap:20px}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top wrap">
+  <a class="logo" href="index.html" aria-label="Sofitel – Accueil"><img src="image/logo.png" alt="Sofitel"></a>
+  <h1>Suites</h1>
+  <p class="sub">Le confort et l’élégance au cœur d’Abidjan.</p>
+</header>
+
+<main class="wrap">
+  <div class="main-grid">
+    <div class="left">
+      <figure class="big" id="big">
+        <img id="bigImg" alt="">
+        <div class="miss" aria-hidden="true"></div>
+        <button class="allph" id="allPhotos" type="button" aria-label="Agrandir la photo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.9-4.9M10.5 7.5v6M7.5 10.5h6"/></svg></button>
+      </figure>
+      <div class="thumbs" id="thumbs"></div>
+      <div class="cap" id="cap"></div>
+    </div>
+
+    <aside class="panel" aria-labelledby="bkT">
+      <form class="p-form" id="bk" novalidate>
+        <h2 id="bkT">Réservez votre séjour</h2>
+        <label class="fld"><input type="date" id="d1" required aria-label="Arrivée"><span class="ph" aria-hidden="true">Arrivée</span>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></label>
+        <label class="fld"><input type="date" id="d2" required aria-label="Départ"><span class="ph" aria-hidden="true">Départ</span>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></label>
+        <label class="fld"><select id="gs" aria-label="Voyageurs"></select>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
+        <button class="go" type="submit" aria-controls="coord">Réservation</button>
+        <div class="notice" id="notice" role="status" aria-live="polite"></div>
+        <section class="coord" id="coord" aria-labelledby="coordT" tabindex="-1">
+          <h3 id="coordT">Coordonnées de réservation</h3>
+          <dl class="coord-list" id="coordList"></dl>
+          <p class="coord-empty" id="coordEmpty">Coordonnées à venir</p>
+        </section>
+      </form>
+      <div class="p-facts" id="facts"></div>
+    </aside>
+  </div>
+
+  <section class="amen" aria-labelledby="amT">
+    <h2 id="amT">Équipements de la chambre</h2>
+    <div class="agrid" id="agrid"></div>
+  </section>
+</main>
+
+<dialog id="gal" aria-label="Galerie photos">
+  <button class="gx" id="gx" type="button">Fermer</button>
+  <div class="gv" id="gv"><img id="gImg" alt=""><div class="miss" aria-hidden="true"></div>
+    <div class="gz" role="group" aria-label="Zoom">
+      <button id="zi" type="button" aria-label="Zoom avant"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.9-4.9M10.5 7.5v6M7.5 10.5h6"/></svg></button>
+      <button id="zo" type="button" aria-label="Zoom arrière"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.9-4.9M7.5 10.5h6"/></svg></button>
+      <button id="zr" type="button" aria-label="Taille d’origine"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+    <button class="gb p" id="gp" type="button" aria-label="Photo précédente"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button class="gb n" id="gn" type="button" aria-label="Photo suivante"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <div class="gc" id="gc" aria-live="polite"></div>
+</dialog>
+
+<!-- Volet de transition (page Suites uniquement) -->
+<svg class="cur" id="curR" aria-hidden="true"><path d=""/></svg>
+<svg class="cur" id="curL" aria-hidden="true"><path d=""/></svg>
+<button class="dot" id="dotR" type="button" aria-label="Suite suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<button class="dot" id="dotL" type="button" aria-label="Suite précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+
+<nav class="tabbar" id="tabbar" aria-label="Navigation principale" style="--i:1">
+  <div class="tb-bg" aria-hidden="true"></div>
+  <span class="tb-bubble" aria-hidden="true"></span>
+  <div class="tb-list">
+    <a href="index.html" aria-label="Accueil">
+      <svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>
+      <span class="tb-lab" aria-hidden="true">Accueil</span>
+    </a>
+    <a href="suites.html" aria-label="Suites" aria-current="page">
+      <svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6v12"/><path d="M3 14h18v4"/><path d="M11 14V9h7.5a2.5 2.5 0 0 1 2.5 2.5V14"/><circle cx="7" cy="10.8" r="1.8"/></svg>
+      <span class="tb-lab" aria-hidden="true">Suites</span>
+    </a>
+    <a href="index.html#restaurants" aria-label="Restaurants">
+      <svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3v5.5a3 3 0 0 0 6 0V3"/><path d="M8.5 3v18"/><path d="M17 21V3c-2.2 1.2-3.5 3.8-3.5 7v4H17"/></svg>
+      <span class="tb-lab" aria-hidden="true">Restaurants</span>
+    </a>
+    <a href="index.html#Bien-être" aria-label="Bien-être">
+      <svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20c-3.5-1.5-5.5-4.5-5.5-8 2.2.6 4.2 2.4 5.5 5 1.3-2.6 3.3-4.4 5.5-5 0 3.5-2 6.5-5.5 8z"/><path d="M12 17c-1.6-2-2.2-4.6-1.5-8 .4-1.6 1-2.8 1.5-3.5.5.7 1.1 1.9 1.5 3.5.7 3.4.1 6-1.5 8z"/></svg>
+      <span class="tb-lab" aria-hidden="true">Bien-être</span>
+    </a>
+    <a href="index.html#contacts" aria-label="Contacts">
+      <svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span class="tb-lab" aria-hidden="true">Contacts</span>
+    </a>
+    <a href="index.html#connexion" aria-label="Connexion">
+      <svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg>
+      <span class="tb-lab" aria-hidden="true">Connexion</span>
+    </a>
+  </div>
+</nav>
+
+<script>
+(function(){
+/* ================= DONNÉES =================
+   Caractéristiques : fiches officielles Sofitel Abidjan Hôtel Ivoire (Accor).
+   price : tarif réel par nuit en FCFA (nombre) – laisser null tant qu'aucun tarif n'est confirmé.
+   RATING : renseigner note et count uniquement avec des valeurs réelles. */
+var RATING={note:null,count:null};
+/* Vos coordonnées : renseignez-les ici (laissées vides, rien ne s'affiche tant qu'elles sont vides). */
+var CONTACT={name:'',tel:'',mail:'',address:'',hours:''}; /* name, tel, mail ; address et hours facultatifs (hours : \n pour aller à la ligne) */
+var PHOTO_DIR='image/suites/'; /* attendu : image/suites/<id>-1.jpg, -2.jpg, -3.jpg */
+
+var CATS=[
+ {id:'chambres',label:'Chambres'},
+ {id:'deluxe',label:'Chambres Deluxe'},
+ {id:'suites',label:'Suites'}
+];
+var ROOMS=[
+ {id:'classique',cat:'chambres',name:'Chambre Classique',chip:'Classique',size:19,cap:2,bed:'1 lit king-size',view:'Vue ville',price:null,
+  desc:'Un espace moderne et élégant de 19 m² : literie Sofitel MyBed™, douche à l’italienne, produits d’accueil Balmain et balcon.',
+  am:['clim','tv','wifi','coffre','minibar','eau','cafe','peignoir','balmain','doublevit','occult','petitdej']},
+ {id:'superieure',cat:'chambres',name:'Chambre Supérieure',chip:'Supérieure',size:28,cap:2,bed:'1 lit king-size',view:'Vue ville',price:null,
+  desc:'Chambre avec lit king-size et balcon, côté ville.',am:[]},
+ {id:'superieure-jumeaux',cat:'chambres',name:'Chambre Supérieure, lits jumeaux',chip:'Supérieure · lits jumeaux',size:27,cap:2,bed:'2 lits jumeaux',view:'Vue lagune ou ville',price:null,access:true,
+  desc:'Chambre avec deux lits jumeaux et balcon, vue sur la lagune ou la ville.',am:['cafe','eau']},
+ {id:'luxury',cat:'deluxe',name:'Chambre Luxury',chip:'Luxury',size:33,cap:2,bed:'1 lit king-size',view:'Vue lagune ou ville',price:null,
+  desc:'Un refuge élégant pour les voyageurs d’affaires : balcon privé sur la lagune ou la ville, produits Balmain et lit Sofitel MyBed™.',
+  am:['clim','tv','wifi','coffre','bureau','nespresso','minibar','eau','peignoir','balmain','doublevit','occult']},
+ {id:'junior',cat:'suites',name:'Suite Junior',chip:'Junior',size:46,cap:2,bed:'1 lit king-size',view:'Vue lagune ou ville',price:null,access:true,
+  desc:'Baies vitrées du sol au plafond, balcon sur la lagune ou la ligne d’horizon d’Abidjan, enceinte Bluetooth Bose et cosmétiques Balmain.',
+  am:['clim','tv','net','coffre','bureau','enceinte','minibar','eau','cafe','peignoir','balmain','doublevit']},
+ {id:'prestige',cat:'suites',name:'Suite Prestige',photos:['image/aja_p_6047-67_4by3.webp','image/aja_p_6047-68_4by3.webp','image/aja_p_6047-70_4by3.webp','image/aja_p_4611-43_4by3.webp'],chip:'Prestige',size:52,cap:2,bed:'1 lit king-size',view:'Vue lagune ou ville',price:null,
+  desc:'Salon lumineux ouvert sur un balcon, chambre séparée avec Sofitel MyBed™ et salle de bains en marbre blanc aux produits Balmain.',
+  am:['clim','tv','wifi','coffre','bureau','nespresso','minibar','eau','peignoir','balmain','doublevit','occult']},
+ {id:'opera',cat:'suites',name:'Suite Opéra',chip:'Opéra',size:78,cap:2,bed:'1 lit king-size',view:'Vue lagune ou ville',price:null,access:true,
+  desc:'Larges vues sur la lagune Ébrié, espaces salon et repas, chambre discrète, café Nespresso, produits Balmain et son Bose en Bluetooth.',
+  am:['clim','tv','net','coffre','bureau','nespresso','enceinte','minibar','eau','peignoir','balmain','doublevit']},
+ {id:'imperiale',cat:'suites',name:'Suite Impériale',chip:'Impériale',size:110,cap:2,bed:'Lit king-size',view:'Vue lagune',price:null,
+  desc:'Salon séparé, cuisine et bureau, décor rehaussé d’art ivoirien et balcon dominant la lagune Ébrié.',
+  am:['clim','tv','wifi','coffre','bureau','nespresso','cuisine','minibar','eau','balmain','petitdej']},
+ {id:'presidentielle',cat:'suites',name:'Suite Présidentielle',chip:'Présidentielle',size:165,cap:6,bed:'2 lits king-size',view:'Vue lagune',price:null,
+  desc:'Notre plus grande suite : deux chambres séparées avec dressing, deux salles de bains en marbre blanc, bureau séparé et grand balcon sur la lagune.',
+  am:['clim','tv','wifi','coffre','bureau','nespresso','cuisine','minibar','eau','balmain','dressing','petitdej']}
+];
+var AM={
+ clim:['Climatisation','<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="m9.5 4.5 2.5 2 2.5-2M9.5 19.5l2.5-2 2.5 2"/>'],
+ tv:['Télévision par satellite et câble','<rect x="3" y="7" width="18" height="13" rx="2"/><path d="m8 3 4 4 4-4"/>'],
+ wifi:['Wi-Fi','<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/>'],
+ net:['Internet haut débit','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18z"/>'],
+ coffre:['Coffre-fort pour ordinateur portable','<rect x="3.5" y="4" width="17" height="16" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="m12 12 2-2"/>'],
+ bureau:['Espace de travail','<path d="M3 10h18M5 10v9M19 10v9M9 10v4h6v-4"/><path d="M7 6h10"/>'],
+ nespresso:['Machine Nespresso','<path d="M5 9h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2"/>'],
+ cafe:['Matériel à thé et à café','<path d="M5 9h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2"/>'],
+ minibar:['Minibar','<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 10h12M9 6v1.5M9 13v3"/>'],
+ eau:['Eau minérale offerte','<path d="M12 3c3.5 4.2 6 7.2 6 10.2A6 6 0 0 1 6 13.2C6 10.2 8.5 7.2 12 3z"/>'],
+ peignoir:['Peignoirs','<path d="M12 7a2 2 0 1 0-2-2M12 7v2l9 6a1.5 1.5 0 0 1-1 2.7H4a1.5 1.5 0 0 1-1-2.7l9-6"/>'],
+ balmain:['Produits de bain Balmain','<path d="M9 3h6v3H9zM8 6h8v14a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1zM8 12h8"/>'],
+ doublevit:['Double vitrage','<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/>'],
+ occult:['Rideaux occultants','<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'],
+ petitdej:['Petit-déjeuner en chambre','<path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 6v3M4.5 10.5l1.8 1.8M19.5 10.5l-1.8 1.8"/>'],
+ enceinte:['Enceinte Bluetooth Bose','<rect x="6" y="2.5" width="12" height="19" rx="2"/><circle cx="12" cy="15" r="3.5"/><circle cx="12" cy="7" r="1"/>'],
+ cuisine:['Cuisine équipée','<path d="M4 11h16v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM2 11h2M20 11h2M9 7c0-1 1-1.5 1-3M14 7c0-1 1-1.5 1-3"/>'],
+ dressing:['Dressing','<path d="m8 3-5 3 2.5 4L8 9v12h8V9l2.5 1L21 6l-5-3a4 4 0 0 1-8 0z"/>']
+};
+var CAMERA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+var FI={
+ cap:'<path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"/><circle cx="10" cy="8" r="3.2"/><path d="M20 20v-1.4a3.2 3.2 0 0 0-2.4-3.1M15.5 4.9a3.2 3.2 0 0 1 0 6.2"/>',
+ size:'<path d="M4 20V4h16"/><path d="M4 8h3M4 12h5M4 16h3M8 4v3M12 4v5M16 4v3"/><path d="m4 20 16-16" opacity="0"/>',
+ bed:'<path d="M3 6v12M3 14h18v4M11 14V9h7.5a2.5 2.5 0 0 1 2.5 2.5V14"/><circle cx="7" cy="10.8" r="1.8"/>',
+ view:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>'
+};
+function svg(inner){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+inner+'</svg>'}
+
+/* ================= ÉTAT ================= */
+var state={room:'prestige',photo:0};
+/* Pages parcourues par les boutons ← / → : page 1 puis page 2, puis retour à la page 1. Changez ces deux identifiants pour choisir vos pages. */
+var NAV=['prestige','opera'];
+function $(id){return document.getElementById(id)}
+function room(id){for(var i=0;i<ROOMS.length;i++)if(ROOMS[i].id===id)return ROOMS[i]}
+function cur(){return room(state.room)}
+function photos(r){return r.photos||[1,2,3].map(function(n){return PHOTO_DIR+r.id+'-'+n+'.jpg'})}
+function roomsOf(cat){return ROOMS.filter(function(r){return r.cat===cat})}
+function fmtPrice(p){return new Intl.NumberFormat('fr-FR').format(p)+' FCFA / nuit'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* ================= TRANSITION : volet courbe plaqué sur le bord de la page ================= */
+var busy=false,GW=0,GH=0,Y0=0,PW=72,AMP0=6,BUL0=34,PH0=Math.PI*.25,DUR=1000,SLIDE=60;
+function cssNum(n,d){var v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n));return isNaN(v)?d:v}
+function geom(){GW=document.documentElement.clientWidth;GH=window.innerHeight;Y0=GH/2;PW=cssNum('--pw',72);BUL0=cssNum('--bulge',34);AMP0=cssNum('--amp',6)}
+function edgeX(y,X,amp,ph,lean){
+  return X+amp*Math.sin(y/GH*Math.PI*2.5+ph)-BUL0*Math.exp(-Math.pow((y-Y0)/(GH*.27),2))+lean*(y-Y0)/GH;
+}
+function draw(side,X,amp,ph,lean){
+  var path=$(side==='R'?'curR':'curL').querySelector('path'),dot=$(side==='R'?'dotR':'dotL'),N=64,pts=[],i,y;
+  for(i=0;i<=N;i++){y=GH*i/N;pts.push(edgeX(y,X,amp,ph,lean).toFixed(1)+' '+y.toFixed(1))}
+  path.setAttribute('d','M '+pts.join(' L ')+' L '+(GW+60)+' '+GH+' L '+(GW+60)+' 0 Z');
+  path.setAttribute('transform',side==='L'?'translate('+GW+' 0) scale(-1 1)':'');
+  var x=edgeX(Y0,X,amp,ph,lean);if(side==='L')x=GW-x;
+  dot.style.transform='translate3d('+x.toFixed(1)+'px,'+Y0.toFixed(1)+'px,0)';
+}
+function rest(){geom();draw('R',GW-PW,AMP0,PH0,0);draw('L',GW-PW,AMP0,PH0,0)}
+function preload(urls){
+  var all=Promise.all(urls.map(function(u){return new Promise(function(res){var im=new Image();im.onload=im.onerror=res;im.src=u})}));
+  return Promise.race([all,new Promise(function(res){setTimeout(res,1500)})]);
+}
+function slideEls(){return[$('bigImg'),$('thumbs'),$('cap'),$('facts'),$('agrid')]}
+function setSlide(tx,op){slideEls().forEach(function(el){el.style.transform=tx?'translate3d('+tx+'px,0,0)':'';el.style.opacity=op<1?op:''})}
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function animate(dir,swap){
+  return new Promise(function(done){
+    var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    if(rm){ /* simple fondu de 0,2 s */
+      var els=[$('bigImg'),$('thumbs'),$('cap'),$('facts'),$('agrid')];
+      els.forEach(function(e){e.style.transition='opacity .1s linear';e.style.opacity='0'});
+      setTimeout(function(){swap();els.forEach(function(e){e.style.opacity='1'})},105);
+      setTimeout(function(){els.forEach(function(e){e.style.transition='';e.style.opacity=''});done()},215);
+      return;
+    }
+    geom();
+    /* suivante : le volet de droite traverse la page vers la gauche ; précédente : le volet de gauche, en miroir, vers la droite */
+    var side=dir>0?'R':'L',idle=$(dir>0?'dotL':'dotR'),
+        a1=Math.min(34,GW*.08),leanMax=GW*.12,
+        Xl=-(AMP0+a1+leanMax/2+BUL0+30),Xrest=GW-PW,swapped=false,t0=null;
+    idle.style.transition='opacity .2s';idle.style.opacity='0';
+    function finish(){setSlide(0,1);idle.style.opacity='';rest();done();setTimeout(function(){idle.style.transition=''},250)}
+    function frame(ts){
+      if(t0===null)t0=ts;
+      var p=Math.min((ts-t0)/DUR,1),sn=Math.sin(Math.PI*p),s=sn*sn;
+      draw(side,Xrest+(Xl-Xrest)*s,AMP0+a1*sn,PH0+2*Math.PI*p,leanMax*Math.sin(2*Math.PI*p));
+      var op=1-.95*s;
+      if(p<.5)setSlide(-dir*SLIDE*s,op);else{
+        if(!swapped){swapped=true;swap()}
+        setSlide(dir*SLIDE*s,op);
+      }
+      if(p<1)requestAnimationFrame(frame);else{if(!swapped)swap();finish()}
+    }
+    requestAnimationFrame(frame);
+  });
+}
+function idxOf(id){for(var i=0;i<ROOMS.length;i++)if(ROOMS[i].id===id)return i;return 0}
+function go(dir,id){
+  if(busy)return;
+  var j=NAV.indexOf(state.room),target=id||NAV[j<0?0:(j+1)%NAV.length];
+  if(target===state.room)return;
+  busy=true;document.body.classList.add('busy');
+  preload(photos(room(target))).then(function(){
+    return animate(dir,function(){state.room=target;state.photo=0;renderAll(false)});
+  }).then(function(){busy=false;document.body.classList.remove('busy')},function(){busy=false;document.body.classList.remove('busy')});
+}
+
+/* ================= RENDU ================= */
+function renderCats(){
+  var h='';
+  CATS.forEach(function(c){
+    var rs=roomsOf(c.id),prices=rs.filter(function(r){return r.price!=null}).map(function(r){return r.price});
+    var sizes=rs.map(function(r){return r.size}),mn=Math.min.apply(null,sizes),mx=Math.max.apply(null,sizes);
+    var sub=prices.length?'dès '+fmtPrice(Math.min.apply(null,prices)):(mn===mx?mn+' m²':'De '+mn+' à '+mx+' m²');
+    h+='<button type="button" class="cat" data-cat="'+c.id+'" aria-pressed="'+(cur().cat===c.id)+'"><b>'+c.label+'</b><small>'+sub+'</small></button>';
+  });
+  $('cats').innerHTML=h;
+}
+function renderRating(){
+  var el=$('rating'),star='<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8z"/>';
+  if(RATING.note!=null&&RATING.count!=null){
+    var n=Math.round(RATING.note),s='';
+    for(var i=0;i<5;i++)s+='<svg viewBox="0 0 24 24" class="'+(i<n?'f':'')+'" aria-hidden="true">'+star+'</svg>';
+    el.innerHTML='<span class="st">'+s+'</span><span><b>'+String(RATING.note).replace('.',',')+'</b> ('+RATING.count+' avis)</span>';
+  }else{
+    var s2='';for(var j=0;j<5;j++)s2+='<svg viewBox="0 0 24 24" aria-hidden="true">'+star+'</svg>';
+    el.innerHTML='<span class="st">'+s2+'</span><span class="none">Note et avis clients : bientôt disponibles</span>';
+  }
+}
+function setupImg(box,img,src,alt){
+  box.classList.remove('missing');
+  img.onerror=function(){box.classList.add('missing')};
+  img.onload=function(){box.classList.remove('missing')};
+  img.alt=alt;img.src=src;
+}
+function missHTML(path,full){
+  return CAMERA+(full?'<b>Photo officielle à ajouter</b><code>'+esc(path)+'</code>':'');
+}
+function renderPhotos(fade){
+  var r=cur(),ph=photos(r),big=$('big'),img=$('bigImg');
+  var apply=function(){
+    big.querySelector('.miss').innerHTML=missHTML(ph[state.photo],true);
+    setupImg(big,img,ph[state.photo],r.name+' – photo '+(state.photo+1));
+    img.classList.remove('fade');
+  };
+  if(fade){img.classList.add('fade');setTimeout(apply,170)}else apply();
+}
+function renderThumbs(){
+  var r=cur(),ph=photos(r),h='';$('thumbs').style.setProperty('--n',ph.length);
+  ph.forEach(function(p,i){
+    h+='<button type="button" class="th" data-i="'+i+'" aria-label="Photo '+(i+1)+' – '+esc(r.name)+'" aria-current="'+(i===state.photo)+'"><img alt="" src="'+esc(p)+'"><span class="miss" aria-hidden="true">'+missHTML(p,false)+'</span></button>';
+  });
+  var t=$('thumbs');t.innerHTML=h;
+  [].forEach.call(t.querySelectorAll('.th'),function(b){
+    var im=b.querySelector('img');
+    im.onerror=function(){b.classList.add('missing')};
+    if(im.complete&&im.naturalWidth===0&&im.src)b.classList.add('missing');
+  });
+}
+function renderCap(){
+  var r=cur(),h='<h2>'+esc(r.name)+'</h2><p>'+esc(r.desc)+'</p>';
+  if(r.access)h+='<div><span class="acc">Hébergement accessible aux personnes à mobilité réduite</span></div>';
+  h+='<div><span class="acc" id="dispo">'+dispoTxt(r)+'</span></div>';
+  $('cap').innerHTML=h;
+}
+function renderFacts(){
+  var r=cur();
+  var f=[['cap','Jusqu’à '+r.cap+' personnes'],['size',r.size+' m²'],['bed',r.bed],['view',r.view+' · balcon']];
+  var h='';f.forEach(function(x){h+='<div class="fact">'+svg(FI[x[0]])+'<span>'+esc(x[1])+'</span></div>'});
+  if(r.price!=null)h+='<div class="fact" style="grid-column:1/-1"><span>À partir de <b>'+fmtPrice(r.price)+'</b>'+(PRIX_TEST?' <small>(tarif de test)</small>':'')+'</span></div>';
+  $('facts').innerHTML=h;
+}
+function renderAmen(){
+  var r=cur(),g=$('agrid'),h='';
+  r.am.forEach(function(k){h+='<div class="am"><i>'+svg(AM[k][1])+'</i><span>'+AM[k][0]+'</span></div>'});
+  if(!h)h='<p class="empty">Les équipements de ce type d’hébergement ne sont pas détaillés ici : renseignez-vous auprès de l’hôtel.</p>';
+  g.innerHTML=h;
+}
+function renderForm(){
+  var r=cur(),gs=$('gs'),prev=parseInt(gs.value,10)||2,h='';
+  var val=Math.min(prev,r.cap);
+  for(var i=1;i<=r.cap;i++)h+='<option value="'+i+'"'+(i===val?' selected':'')+'>'+i+(i>1?' voyageurs':' voyageur')+'</option>';
+  gs.innerHTML=h;
+  var t='';
+  CATS.forEach(function(c){
+    t+='<optgroup label="'+c.label+'">';
+    roomsOf(c.id).forEach(function(x){t+='<option value="'+x.id+'"'+(x.id===r.id?' selected':'')+'>'+esc(x.name)+'</option>'});
+    t+='</optgroup>';
+  });
+}
+function renderAll(fade){
+  renderThumbs();renderPhotos(fade);renderCap();renderFacts();renderAmen();renderForm();
+  $('notice').className='notice';pending=null;
+}
+function setRoom(id){
+  if(busy)return;
+  if(id===state.room)return;
+  go(idxOf(id)>idxOf(state.room)?1:-1,id);
+}
+function setCat(c){
+  var r=cur();if(r.cat===c)return;
+  setRoom(roomsOf(c)[0].id);
+}
+function setPhoto(i){
+  if(i===state.photo)return;
+  state.photo=i;
+  [].forEach.call($('thumbs').querySelectorAll('.th'),function(b,k){b.setAttribute('aria-current',String(k===i))});
+  renderPhotos(true);
+}
+
+/* ================= ÉVÉNEMENTS ================= */
+$('thumbs').addEventListener('click',function(e){var b=e.target.closest('.th');if(b)setPhoto(+b.dataset.i)});
+
+var d1=$('d1'),d2=$('d2'),today=new Date(),pad=function(n){return(n<10?'0':'')+n};
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+d1.min=iso(today);d2.min=iso(new Date(today.getTime()+864e5));
+d1.addEventListener('change',function(){
+  if(!d1.value)return;
+  var n=new Date(d1.value+'T12:00:00');n.setDate(n.getDate()+1);
+  d2.min=iso(n);
+  if(d2.value&&d2.value<d2.min)d2.value='';
+});
+function fr(v){return new Date(v+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}
+function renderCoord(){
+  var rows=[['Nom',CONTACT.name,0],['Téléphone',CONTACT.tel,1],['E-mail',CONTACT.mail,2],['Adresse',CONTACT.address,0],['Horaires',CONTACT.hours,0]],h='',any=false;
+  rows.forEach(function(r){
+    var v=(r[1]||'').trim();if(!v)return;any=true;
+    var t=esc(v).replace(/\n/g,'<br>');
+    if(r[2]===1)t='<a href="tel:'+v.replace(/[^\d+]/g,'')+'">'+esc(v)+'</a>';
+    if(r[2]===2)t='<a href="mailto:'+esc(v)+'">'+esc(v)+'</a>';
+    h+='<div><dt>'+r[0]+'</dt><dd>'+t+'</dd></div>';
+  });
+  $('coordList').innerHTML=h;$('coord').classList.toggle('has',any);
+}
+renderCoord();
+/* ===== Cahier des charges (§4.2, §5.3 à 5.5) : disponibilité, calculs, réservation et paiement simulé =====
+   Base de test locale. Avec Flask/MySQL, ces mêmes règles sont à revérifier côté serveur (transaction + SELECT … FOR UPDATE). */
+var PARAM={acompte:30,delai:24}; /* taux d’acompte (%) et délai d’expiration (h) : paramètres de l’administrateur */
+var CLIENT='client.test@exemple.ci'; /* client connecté (session Flask) ; vide = visiteur non connecté */
+var PRIX_TEST=true; /* passer à false une fois les vrais tarifs saisis dans TARIFS */
+var TARIFS={classique:120000,superieure:150000,'superieure-jumeaux':150000,luxury:180000,junior:220000,prestige:280000,opera:380000,imperiale:550000,presidentielle:900000};
+ROOMS.forEach(function(r){if(r.price==null&&TARIFS[r.id])r.price=TARIFS[r.id]});
+var NB={classique:3,superieure:2,'superieure-jumeaux':2,luxury:2,junior:2,prestige:2,opera:1,imperiale:1,presidentielle:1},CH=[];
+ROOMS.forEach(function(r,i){for(var k=1;k<=(NB[r.id]||1);k++)CH.push({id:r.id+'-'+k,cat:r.id,numero:(i+1)*100+k})});
+function plus(n){var d=new Date();d.setDate(d.getDate()+n);return iso(d)}
+var MAINT=[{ch:'prestige-2',from:plus(1),to:plus(3)}];
+var RES=[{ch:'prestige-1',arr:plus(2),dep:plus(5),statut:'Confirmée'}],KEY='sofitel_reservations',curRes=null,pending=null;
+try{RES=RES.concat(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(x){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(RES.filter(function(r){return r.mine})))}catch(x){}}
+function money(v){return new Intl.NumberFormat('fr-FR').format(v)+' FCFA'}
+function expire(){var n=Date.now();RES.forEach(function(r){if(r.statut==='En attente de paiement'&&r.exp<n)r.statut='Expirée'})}
+function isFree(id,a,d){
+  var i;
+  for(i=0;i<MAINT.length;i++)if(MAINT[i].ch===id&&a<=MAINT[i].to&&MAINT[i].from<d)return false;
+  for(i=0;i<RES.length;i++)if(RES[i].ch===id&&RES[i].statut!=='Annulée'&&RES[i].statut!=='Expirée'&&RES[i].statut!=='Terminée'&&a<RES[i].dep&&RES[i].arr<d)return false;
+  return true;
+}
+function freeRooms(cat,a,d){expire();return CH.filter(function(c){return c.cat===cat&&isFree(c.id,a,d)})}
+function calc(r,a,d){var n=Math.round((new Date(d+'T12:00:00')-new Date(a+'T12:00:00'))/864e5),h=n*r.price;return{n:n,h:h,ac:Math.round(h*PARAM.acompte/100)}}
+function paid(r){return(r.pay||[]).reduce(function(s,p){return s+(p.ok?p.m:0)},0)}
+function span(){var a=$('d1').value,d=$('d2').value;return(a&&d&&d>a)?[a,d]:[plus(0),plus(1)]}
+function dispoTxt(r){var s=span(),n=freeRooms(r.id,s[0],s[1]).length;return(n?n+(n>1?' chambres disponibles':' chambre disponible'):'Indisponible')+' · du '+fr(s[0])+' au '+fr(s[1])}
+function refreshDispo(){var el=$('dispo');if(el)el.textContent=dispoTxt(cur())}
+d1.addEventListener('change',refreshDispo);d2.addEventListener('change',refreshDispo);
+function note(cls,html){
+  var nt=$('notice');nt.className='notice on'+(cls?' '+cls:'');nt.innerHTML=html;
+  nt.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
+}
+function recap(x,r){
+  var s=x.statut==='Confirmée';
+  return '<p><b>'+esc(r.name)+'</b> · chambre n° '+CH.filter(function(c){return c.id===x.ch})[0].numero+' · du '+fr(x.arr)+' au '+fr(x.dep)+'</p>'+
+    '<p>Statut : <b>'+x.statut+'</b> · hébergement '+money(x.heb)+' · payé '+money(paid(x))+' · solde '+money(x.heb-paid(x))+'</p>'+
+    '<p>'+(s?'Acompte enregistré. Le solde peut être réglé par une seconde simulation ou à la réception.':'Chambre retenue jusqu’au '+new Date(x.exp).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})+'.')+' <i>Paiement simulé : aucune transaction réelle.</i></p>';
+}
+$('bk').addEventListener('submit',function(e){
+  e.preventDefault();pending=null;
+  var r=cur(),a=d1.value,d=d2.value,g=parseInt($('gs').value,10),err=[];
+  if(!a||!d)err.push('Renseignez les dates d’arrivée et de départ.');
+  else{
+    if(a<iso(new Date()))err.push('La date d’arrivée ne peut pas être antérieure à aujourd’hui.');
+    if(d<=a)err.push('La date de départ doit être postérieure à la date d’arrivée.');
+  }
+  if(g>r.cap)err.push('Capacité maximale : '+r.cap+' personnes.');
+  if(err.length){note('err',err.map(function(x){return '<p>'+x+'</p>'}).join(''));return}
+  var f=freeRooms(r.id,a,d);refreshDispo();
+  if(!f.length){note('err','<p><b>'+esc(r.name)+'</b> n’est pas disponible du '+fr(a)+' au '+fr(d)+'. Essayez d’autres dates ou une autre catégorie.</p>');return}
+  var c=calc(r,a,d);pending={r:r,ch:f[0],a:a,d:d,g:g,c:c};
+  note('','<p><b>'+esc(r.name)+'</b> · chambre n° '+f[0].numero+' disponible · du '+fr(a)+' au '+fr(d)+' ('+c.n+(c.n>1?' nuits':' nuit')+') · '+g+(g>1?' voyageurs':' voyageur')+'</p>'+
+    '<p>Hébergement : <b>'+money(c.h)+'</b> · acompte ('+PARAM.acompte+' %) : <b>'+money(c.ac)+'</b>'+(PRIX_TEST?' <i>(tarifs de test)</i>':'')+'</p>'+
+    (CLIENT?'<p><button type="button" class="chip" id="mkRes">Réserver et payer l’acompte</button></p>':'<p>Connectez-vous pour réserver : <a href="index.html#connexion">Connexion</a></p>'));
+});
+function mkRes(){
+  var p=pending;if(!p||!CLIENT)return;
+  expire();
+  if(!isFree(p.ch.id,p.a,p.d)){note('err','<p>Cette chambre vient d’être réservée. Relancez la recherche.</p>');return}
+  curRes={user:CLIENT,cat:p.r.id,ch:p.ch.id,arr:p.a,dep:p.d,g:p.g,prix:p.r.price,heb:p.c.h,acompte:p.c.ac,statut:'En attente de paiement',exp:Date.now()+PARAM.delai*36e5,mine:1,pay:[]};
+  RES.push(curRes);persist();pending=null;refreshDispo();
+  note('',recap(curRes,p.r)+'<p>Simulation du paiement de l’acompte ('+money(curRes.acompte)+') — aucune donnée bancaire n’est demandée.</p>'+
+    '<p><button type="button" class="chip" id="payOk">Simuler un paiement réussi</button> <button type="button" class="chip" id="payKo">Simuler un échec</button></p>');
+}
+function pay(ok){
+  var x=curRes;if(!x)return;expire();
+  if(x.statut!=='En attente de paiement'){note('err','<p>Cette réservation a expiré : l’acompte n’a pas été réglé dans le délai.</p>');return}
+  x.pay.push({type:'acompte',m:x.acompte,date:Date.now(),methode:'Simulation',ok:ok});
+  if(ok)x.statut='Confirmée';
+  persist();refreshDispo();
+  note(ok?'':'err',(ok?'':'<p><b>Échec du paiement simulé</b> : la réservation reste en attente.</p>')+recap(x,room(x.cat))+
+    (ok?'':'<p><button type="button" class="chip" id="payOk">Simuler un paiement réussi</button> <button type="button" class="chip" id="payKo">Simuler un échec</button></p>'));
+}
+$('notice').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.id==='mkRes')mkRes();else if(b.id==='payOk')pay(true);else if(b.id==='payKo')pay(false);
+});
+
+/* Zoom de la galerie */
+var gz=1,gx0=0,gy0=0,gimg=$('gImg'),gvEl=$('gv'),pts={},pd=0,pm=null;
+function clampZ(){
+  var r=gvEl.getBoundingClientRect(),mx=Math.max(0,(r.width*gz-r.width)/2),my=Math.max(0,(r.height*gz-r.height)/2);
+  gx0=Math.min(mx,Math.max(-mx,gx0));gy0=Math.min(my,Math.max(-my,gy0));
+}
+function applyZ(){
+  gimg.style.transform='translate('+gx0+'px,'+gy0+'px) scale('+gz+')';
+  gvEl.classList.toggle('zoomed',gz>1);
+}
+function setZ(n){gz=Math.min(5,Math.max(1,n));if(gz===1){gx0=0;gy0=0}clampZ();applyZ()}
+function resetZ(){gz=1;gx0=0;gy0=0;applyZ()}
+$('zi').addEventListener('click',function(){setZ(gz*1.5)});
+$('zo').addEventListener('click',function(){setZ(gz/1.5)});
+$('zr').addEventListener('click',resetZ);
+gvEl.addEventListener('wheel',function(e){e.preventDefault();setZ(gz*(e.deltaY<0?1.15:1/1.15))},{passive:false});
+gimg.addEventListener('dblclick',function(){setZ(gz>1?1:2.5)});
+function dist(){var k=Object.keys(pts);if(k.length<2)return 0;var a=pts[k[0]],b=pts[k[1]];return Math.hypot(a.x-b.x,a.y-b.y)}
+gvEl.addEventListener('pointerdown',function(e){
+  if(e.target.closest('button'))return;
+  pts[e.pointerId]={x:e.clientX,y:e.clientY};pm={x:e.clientX,y:e.clientY};pd=dist();
+  gvEl.classList.add('drag');gvEl.setPointerCapture(e.pointerId);
+});
+gvEl.addEventListener('pointermove',function(e){
+  if(!pts[e.pointerId])return;
+  pts[e.pointerId]={x:e.clientX,y:e.clientY};
+  if(Object.keys(pts).length>=2){var d=dist();if(pd){setZ(gz*d/pd)}pd=d}
+  else if(gz>1&&pm){gx0+=e.clientX-pm.x;gy0+=e.clientY-pm.y;clampZ();applyZ()}
+  pm={x:e.clientX,y:e.clientY};
+});
+function endP(e){delete pts[e.pointerId];pd=0;pm=null;if(!Object.keys(pts).length)gvEl.classList.remove('drag')}
+gvEl.addEventListener('pointerup',endP);gvEl.addEventListener('pointercancel',endP);
+
+/* Galerie */
+var gal=$('gal'),gi=0;
+function showG(){
+  var r=cur(),ph=photos(r),box=$('gv');
+  box.querySelector('.miss').innerHTML=missHTML(ph[gi],true);
+  setupImg(box,$('gImg'),ph[gi],r.name+' – photo '+(gi+1));
+  $('gc').textContent=r.name+' · '+(gi+1)+' / '+ph.length;resetZ();
+}
+function stepG(d){var n=photos(cur()).length;gi=(gi+d+n)%n;showG()}
+$('allPhotos').addEventListener('click',function(){
+  gi=state.photo;showG();
+  if(gal.showModal)gal.showModal();else gal.setAttribute('open','');
+});
+$('bigImg').addEventListener('click',function(){$('allPhotos').click()});
+$('gp').addEventListener('click',function(){stepG(-1)});
+$('gn').addEventListener('click',function(){stepG(1)});
+$('gx').addEventListener('click',function(){gal.close()});
+gal.addEventListener('click',function(e){if(e.target===gal)gal.close()});
+gal.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')stepG(-1);else if(e.key==='ArrowRight')stepG(1);else if(e.key==='+'||e.key==='=')setZ(gz*1.5);else if(e.key==='-')setZ(gz/1.5);else if(e.key==='0')resetZ()});
+gal.addEventListener('close',function(){setPhoto(gi)});
+
+/* Barre d'icônes : la bulle glisse avant de changer de page */
+var tb=$('tabbar'),tabs=[].slice.call(tb.querySelectorAll('.tb-list a')),reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+tabs.forEach(function(a,i){
+  a.addEventListener('click',function(e){
+    if(a.getAttribute('aria-current')==='page'){e.preventDefault();return}
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+    e.preventDefault();
+    tabs.forEach(function(x,k){if(k===i)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
+    tb.style.setProperty('--i',i);
+    var href=a.getAttribute('href');
+    if(reduced)location.href=href;else setTimeout(function(){location.href=href},480);
+  });
+});
+
+/* Départ : #prestige, #opera… présélectionne un hébergement */
+$('dotR').addEventListener('click',function(){go(1)});
+$('dotL').addEventListener('click',function(){go(-1)});
+var sx=null,sy=null;
+$('big').addEventListener('pointerdown',function(e){if(e.target.closest('button'))return;sx=e.clientX;sy=e.clientY});
+$('big').addEventListener('pointerup',function(e){
+  if(sx===null)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+  if(Math.abs(dx)>60&&Math.abs(dy)<45)go(dx<0?1:-1);
+});
+$('big').addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)});
+window.addEventListener('resize',function(){if(!busy)rest()});
+window.addEventListener('orientationchange',function(){setTimeout(function(){if(!busy)rest()},250)});
+var h0=location.hash.slice(1);if(h0&&room(h0))state.room=h0;
+renderAll(false);rest();
+})();
+</script>
+</body>
+</html>
