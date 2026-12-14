@@ -1,21 +1,15 @@
 <?php
 require __DIR__ . '/includes/auth.php';
 exiger_role(['administrateur']);
-require __DIR__ . '/config/database.php';
+require __DIR__ . '/includes/comptes_demo.php';
 $roles = ['client', 'réceptionniste', 'administrateur'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && jeton_valide()) {
-    $id = (int) ($_POST['id'] ?? 0);
-    $role = $_POST['role'] ?? '';
-    // L'administrateur ne peut pas changer son propre rôle
-    if (in_array($role, $roles, true) && $id !== (int) $_SESSION['id']) {
-        $r = $pdo->prepare('UPDATE utilisateur SET role = ? WHERE id_utilisateur = ?');
-        $r->execute([$role, $id]);
-    }
+    // Pas de base de données pour l'instant : le changement de rôle n'est pas enregistré
     header('Location: espace_admin.php');
     exit;
 }
-$comptes = $pdo->query('SELECT id_utilisateur, prenom, email, role FROM utilisateur')->fetchAll();
+$comptes = $comptes_demo;
 ?>
 <!DOCTYPE html>
 <html lang="fr">
