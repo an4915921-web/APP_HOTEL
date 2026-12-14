@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1014">
+    <title>Contact | Sofitel Abidjan Hôtel Ivoire</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&display=swap" rel="stylesheet">
+
+    <!-- Bibliothèque de carte interactive -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          crossorigin="">
+
+    <link rel="stylesheet" href="contact.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <span class="brand-mark">S</span>
+            <span class="brand-name">
+                SOFITEL
+                <small>HÔTEL IVOIRE</small>
+            </span>
+        </a>
+
+        <a class="header-home" href="index.html">Retour à l'accueil</a>
+    </header>
+
+    <main>
+
+        <!-- BANNIÈRE PRINCIPALE -->
+        <section class="contact-hero">
+            <div class="hero-content">
+                <p class="eyebrow">SOFITEL ABIDJAN HÔTEL IVOIRE</p>
+
+                <h1>
+                    Nous sommes<br>
+                    <em>à votre écoute.</em>
+                </h1>
+
+                <p class="hero-intro">
+                    Une réservation, une question ou une demande particulière ?
+                    Notre équipe se tient à votre disposition.
+                </p>
+
+                <a class="gold-button" href="#formulaire">
+                    Écrivez-nous <span>↗</span>
+                </a>
+            </div>
+
+            <div class="hero-caption">
+                ABIDJAN · CÔTE D’IVOIRE
+            </div>
+        </section>
+
+        <!-- INFORMATIONS ET FORMULAIRE -->
+        <section class="contact-layout" id="contact">
+
+            <div class="contact-details">
+
+                <p class="eyebrow dark">PRENONS CONTACT</p>
+
+                <h2>
+                    Chaque échange<br>
+                    commence ici.
+                </h2>
+
+                <p class="section-intro">
+                    Pour toute information concernant votre séjour,
+                    nos services ou l'organisation d'un événement,
+                    contactez notre équipe.
+                </p>
+
+                <div class="detail-list">
+
+                    <article class="detail-item">
+                        <span class="detail-icon">⌖</span>
+                        <div>
+                            <h3>Adresse</h3>
+                            <p>
+                                Hôtel Ivoire, Cocody<br>
+                                Abidjan, Côte d’Ivoire
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="detail-item">
+                        <span class="detail-icon">✆</span>
+                        <div>
+                            <h3>Téléphone</h3>
+                            <p>
+                                <a href="tel:+2250000000000">
+                                    +225 00 00 00 00 00
+                                </a>
+                            </p>
+                            <small>Remplacez par le numéro officiel de l'hôtel.</small>
+                        </div>
+                    </article>
+
+                    <article class="detail-item">
+                        <span class="detail-icon">✉</span>
+                        <div>
+                            <h3>E-mail</h3>
+                            <p>
+                                <a href="mailto:contact@example.com">
+                                    contact@example.com
+                                </a>
+                            </p>
+                            <small>Remplacez par l'adresse officielle.</small>
+                        </div>
+                    </article>
+
+                    <article class="detail-item">
+                        <span class="detail-icon">◷</span>
+                        <div>
+                            <h3>Réception</h3>
+                            <p>
+                                Disponible 24 h/24<br>
+                                7 jours sur 7
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
+            <!-- FORMULAIRE -->
+            <section class="form-card" id="formulaire">
+
+                <p class="eyebrow dark">VOTRE DEMANDE</p>
+
+                <h2>
+                    Envoyez-nous<br>
+                    un message.
+                </h2>
+
+                <p class="form-intro">
+                    Les champs marqués d'un astérisque sont obligatoires.
+                </p>
+
+                <form action="#" method="post">
+
+                    <div class="field">
+                        <label for="nom">Nom complet <span>*</span></label>
+                        <input
+                            type="text"
+                            id="nom"
+                            name="nom"
+                            placeholder="Votre nom"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="field-row">
+
+                        <div class="field">
+                            <label for="email">Adresse e-mail <span>*</span></label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="nom@exemple.com"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label for="telephone">Téléphone</label>
+                            <input
+                                type="tel"
+                                id="telephone"
+                                name="telephone"
+                                placeholder="+225 ..."
+                                autocomplete="tel"
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="field">
+                        <label for="sujet">Objet de votre demande <span>*</span></label>
+
+                        <select id="sujet" name="sujet" required>
+                            <option value="">Sélectionnez un sujet</option>
+                            <option value="reservation">Réservation de chambre</option>
+                            <option value="restaurant">Restaurant et restauration</option>
+                            <option value="evenement">Événement / Séminaire</option>
+                            <option value="bien-etre">Bien-être et loisirs</option>
+                            <option value="autre">Autre demande</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="message">Votre message <span>*</span></label>
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="5"
+                            placeholder="Comment pouvons-nous vous aider ?"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button class="submit-button" type="submit">
+                        Envoyer le message <span>→</span>
+                    </button>
+
+                    <p class="form-note">
+                        L'envoi réel des messages nécessitera un traitement PHP côté serveur.
+                    </p>
+
+                </form>
+            </section>
+
+        </section>
+
+        <!-- LOCALISATION GPS -->
+        <section class="location-section" id="localisation">
+
+            <div class="location-heading">
+                <p class="eyebrow">CARTE INTERACTIVE</p>
+
+                <h2>Où êtes-vous ?</h2>
+
+                <p>
+                    Autorisez la localisation pour afficher votre position
+                    actuelle sur la carte.
+                </p>
+            </div>
+
+            <div class="map-actions">
+
+                <button type="button" class="locate-button" id="locateButton">
+                    <span>◎</span> Me localiser
+                </button>
+
+                <button type="button" class="reset-button" id="resetButton">
+                    Recentrer sur Abidjan
+                </button>
+
+            </div>
+
+            <p class="location-status" id="locationStatus" role="status" aria-live="polite">
+                La carte est prête. Cliquez sur « Me localiser » et autorisez
+                votre navigateur à accéder à votre position.
+            </p>
+
+            <div id="map" class="map-frame"></div>
+
+            <p class="map-disclaimer">
+                Votre position est demandée uniquement après votre clic.
+                Elle n'est pas enregistrée par cette page.
+                La précision dépend du GPS, du Wi-Fi et des réglages de votre appareil.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer class="site-footer">
+
+        <a class="brand footer-brand" href="index.html">
+            <span class="brand-mark">S</span>
+            <span class="brand-name">
+                SOFITEL
+                <small>HÔTEL IVOIRE</small>
+            </span>
+        </a>
+
+        <p>L'élégance au cœur d'Abidjan.</p>
+
+        <small>
+            © 2026 Sofitel Abidjan Hôtel Ivoire — Page contact de démonstration.
+        </small>
+
+    </footer>
+
+    <!-- SCRIPT DE LA CARTE -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            crossorigin=""></script>
+
+    <script>
+        // Position indicative du secteur de l'Hôtel Ivoire à Abidjan.
+        const hotelPosition = [5.3297, -3.9867];
+
+        // Création de la carte
+        const map = L.map("map").setView(hotelPosition, 14);
+
+        // Chargement du fond de carte
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap'
+        }).addTo(map);
+
+        // Marqueur de l'hôtel
+        const hotelMarker = L.marker(hotelPosition)
+            .addTo(map)
+            .bindPopup(
+                "<strong>Sofitel Abidjan Hôtel Ivoire</strong><br>Repère indicatif."
+            );
+
+        let userMarker = null;
+        let accuracyCircle = null;
+
+        const locateButton = document.getElementById("locateButton");
+        const resetButton = document.getElementById("resetButton");
+        const locationStatus = document.getElementById("locationStatus");
+
+        // BOUTON POUR ME LOCALISER
+        locateButton.addEventListener("click", function () {
+
+            if (!("geolocation" in navigator)) {
+                locationStatus.textContent =
+                    "La géolocalisation n'est pas prise en charge par ce navigateur.";
+                return;
+            }
+
+            locateButton.disabled = true;
+            locateButton.textContent = "Localisation en cours…";
+
+            locationStatus.textContent =
+                "Recherche de votre position. Veuillez patienter et accepter la demande du navigateur.";
+
+            navigator.geolocation.getCurrentPosition(
+
+                function (position) {
+
+                    const latitude = position.coords.latitude;
+                    const longitude = position.coords.longitude;
+                    const accuracy = position.coords.accuracy;
+
+                    const userPosition = [latitude, longitude];
+
+                    // Supprimer l'ancien marqueur
+                    if (userMarker) {
+                        map.removeLayer(userMarker);
+                    }
+
+                    if (accuracyCircle) {
+                        map.removeLayer(accuracyCircle);
+                    }
+
+                    // Afficher votre position
+                    userMarker = L.marker(userPosition)
+                        .addTo(map)
+                        .bindPopup(
+                            "<strong>Vous êtes ici</strong><br>Précision estimée : " +
+                            Math.round(accuracy) + " mètres."
+                        )
+                        .openPopup();
+
+                    // Afficher la zone de précision
+                    accuracyCircle = L.circle(userPosition, {
+                        radius: accuracy,
+                        color: "#c9a55a",
+                        fillColor: "#c9a55a",
+                        fillOpacity: 0.16,
+                        weight: 2
+                    }).addTo(map);
+
+                    // Centrer la carte sur votre position
+                    map.fitBounds(accuracyCircle.getBounds(), {
+                        padding: [30, 30]
+                    });
+
+                    locationStatus.textContent =
+                        "Position trouvée : " +
+                        latitude.toFixed(5) + ", " +
+                        longitude.toFixed(5) +
+                        ". Précision estimée : environ " +
+                        Math.round(accuracy) + " mètres.";
+
+                    locateButton.textContent = "Actualiser ma position";
+                    locateButton.disabled = false;
+                },
+
+                function (error) {
+
+                    let message = "Impossible d'obtenir votre position.";
+
+                    if (error.code === 1) {
+                        message =
+                            "Autorisation refusée. Autorisez la localisation dans les paramètres du navigateur puis réessayez.";
+                    } else if (error.code === 2) {
+                        message =
+                            "Votre position est indisponible. Activez le GPS ou vérifiez votre connexion.";
+                    } else if (error.code === 3) {
+                        message =
+                            "La recherche a pris trop de temps. Réessayez dans un endroit avec un meilleur signal.";
+                    }
+
+                    locationStatus.textContent = message;
+
+                    locateButton.textContent = "Réessayer";
+                    locateButton.disabled = false;
+                },
+
+                {
+                    enableHighAccuracy: true,
+                    timeout: 15000,
+                    maximumAge: 0
+                }
+
+            );
+        });
+
+        // REVENIR SUR ABIDJAN
+        resetButton.addEventListener("click", function () {
+
+            map.setView(hotelPosition, 14);
+            hotelMarker.openPopup();
+
+            locationStatus.textContent =
+                "Carte recentrée sur le repère indicatif de l'hôtel.";
+
+        });
+    </script>
+
+</body>
+</html>
