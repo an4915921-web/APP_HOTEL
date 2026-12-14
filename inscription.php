@@ -19,22 +19,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($v['mdp'] !== $v['confirmation']) {
         $erreur = 'Les deux mots de passe sont différents.';
     } else {
-        try {
-            require __DIR__ . '/config/database.php';
-            $r = $pdo->prepare(
-                "INSERT INTO utilisateur (nom, prenom, email, telephone, mot_de_passe_hash, role)
-                 VALUES (?, ?, ?, ?, ?, 'client')"
-            );
-            $r->execute([trim($v['nom']), trim($v['prenom']), $email,
-                trim($v['telephone']), password_hash($v['mdp'], PASSWORD_DEFAULT)]);
-            header('Location: connexion.php?inscrit=1');
-            exit;
-        } catch (PDOException $ex) {
-            error_log($ex->getMessage());
-            $erreur = $ex->getCode() === '23000'
-                ? 'Cet e-mail a déjà un compte.'
-                : 'Service indisponible.';
-        }
+        // Pas de base de données pour l'instant : le compte n'est pas enregistré
+        $erreur = 'Inscription indisponible pour le moment.';
     }
 }
 ?>

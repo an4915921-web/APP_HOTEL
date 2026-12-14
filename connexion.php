@@ -13,31 +13,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL) || $mdp === '') {
         $erreur = 'Saisissez un e-mail valide et un mot de passe.';
     } else {
-        try {
-            require __DIR__ . '/config/database.php';
-            $requete = $pdo->prepare(
-                'SELECT id_utilisateur, prenom, mot_de_passe_hash, role
-                 FROM utilisateur WHERE email = ?'
-            );
-            $requete->execute([$email]);
-            $compte = $requete->fetch();
-
-            if ($compte && password_verify($mdp, $compte['mot_de_passe_hash'])) {
-                session_regenerate_id(true);
-                $_SESSION['id'] = $compte['id_utilisateur'];
-                $_SESSION['prenom'] = $compte['prenom'];
-                $_SESSION['role'] = $compte['role'];
-                $_SESSION['activite'] = time();
-                                $pages = ['administrateur' => 'espace_admin.php',
-                          'réceptionniste' => 'espace_reception.php'];
-                header('Location: ' . ($pages[$compte['role']] ?? 'accueil.php'));
-                exit;
-            }
-            $erreur = 'E-mail ou mot de passe incorrect.';
-        } catch (PDOException $ex) {
-            error_log($ex->getMessage());
-            $erreur = 'Service indisponible. Réessayez plus tard.';
+        require __DIR__ . '/includes/comptes_demo.php';
+        $compte = null;
+        foreach ($comptes_demo as $c) {
+            if (strcasecmp($c['email'], $email) === 0) { $compte = $c; }
         }
+
+        if ($compte && hash_equals(MOT_DE_PASSE_DEMO, $mdp)) {
+            session_regenerate_id(true);
+            $_SESSION['id'] = $compte['id_utilisateur'];
+            $_SESSION['prenom'] = $compte['prenom'];
+            $_SESSION['role'] = $compte['role'];
+            $_SESSION['activite'] = time();
+            $pages = ['administrateur' => 'espace_admin.php',
+                      'réceptionniste' => 'espace_reception.php'];
+            header('Location: ' . ($pages[$compte['role']] ?? 'accueil.php'));
+            exit;
+        }
+        $erreur = 'E-mail ou mot de passe incorrect.';
     }
 }
 ?>

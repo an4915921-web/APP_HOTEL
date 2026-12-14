@@ -1,8 +1,8 @@
 <?php
 require __DIR__ . '/includes/auth.php';
 exiger_role(['réceptionniste']);
-require __DIR__ . '/config/database.php';
-$clients = $pdo->query("SELECT prenom, nom, email, telephone FROM utilisateur WHERE role = 'client'")->fetchAll();
+require __DIR__ . '/includes/comptes_demo.php';
+$clients = array_filter($comptes_demo, fn($c) => $c['role'] === 'client');
 ?>
 <!DOCTYPE html>
 <html lang="fr">
