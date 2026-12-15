@@ -589,17 +589,17 @@ renderCoord();
 /* ===== Cahier des charges (§4.2, §5.3 à 5.5) : disponibilité, calculs, réservation et paiement simulé =====
    Base de test locale. Avec Flask/MySQL, ces mêmes règles sont à revérifier côté serveur (transaction + SELECT … FOR UPDATE). */
 var PARAM={acompte:30,delai:24}; /* taux d’acompte (%) et délai d’expiration (h) : paramètres de l’administrateur */
-var CLIENT='client.test@exemple.ci'; /* client connecté (session Flask) ; vide = visiteur non connecté */
+var CLIENT='',CSRF='',CHARGE=0; /* CLIENT : e-mail du client connecté (session PHP), vide = visiteur ; CHARGE : 0 en cours, 1 prêt, -1 erreur */
 var PRIX_TEST=true; /* passer à false une fois les vrais tarifs saisis dans TARIFS */
 var TARIFS={classique:120000,superieure:150000,'superieure-jumeaux':150000,luxury:180000,junior:220000,prestige:280000,opera:380000,imperiale:550000,presidentielle:900000};
 ROOMS.forEach(function(r){if(r.price==null&&TARIFS[r.id])r.price=TARIFS[r.id]});
 var NB={classique:3,superieure:2,'superieure-jumeaux':2,luxury:2,junior:2,prestige:2,opera:1,imperiale:1,presidentielle:1},CH=[];
 ROOMS.forEach(function(r,i){for(var k=1;k<=(NB[r.id]||1);k++)CH.push({id:r.id+'-'+k,cat:r.id,numero:(i+1)*100+k})});
 function plus(n){var d=new Date();d.setDate(d.getDate()+n);return iso(d)}
-var MAINT=[{ch:'prestige-2',from:plus(1),to:plus(3)}];
-var RES=[{ch:'prestige-1',arr:plus(2),dep:plus(5),statut:'Confirmée'}],KEY='sofitel_reservations',curRes=null,pending=null;
-try{RES=RES.concat(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(x){}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(RES.filter(function(r){return r.mine})))}catch(x){}}
+var MAINT=[];
+var RES=[],curRes=null,pending=null;
+
+function persist(){}
 function money(v){return new Intl.NumberFormat('fr-FR').format(v)+' FCFA'}
 function expire(){var n=Date.now();RES.forEach(function(r){if(r.statut==='En attente de paiement'&&r.exp<n)r.statut='Expirée'})}
 function isFree(id,a,d){
@@ -612,9 +612,13 @@ function freeRooms(cat,a,d){expire();return CH.filter(function(c){return c.cat==
 function calc(r,a,d){var n=Math.round((new Date(d+'T12:00:00')-new Date(a+'T12:00:00'))/864e5),h=n*r.price;return{n:n,h:h,ac:Math.round(h*PARAM.acompte/100)}}
 function paid(r){return(r.pay||[]).reduce(function(s,p){return s+(p.ok?p.m:0)},0)}
 function span(){var a=$('d1').value,d=$('d2').value;return(a&&d&&d>a)?[a,d]:[plus(0),plus(1)]}
-function dispoTxt(r){var s=span(),n=freeRooms(r.id,s[0],s[1]).length;return(n?n+(n>1?' chambres disponibles':' chambre disponible'):'Indisponible')+' · du '+fr(s[0])+' au '+fr(s[1])}
+function dispoTxt(r){if(CHARGE<0)return'Impossible de vérifier la disponibilité pour le moment.';if(!CHARGE)return'Vérification de la disponibilité…';var s=span(),n=freeRooms(r.id,s[0],s[1]).length;return(n?n+(n>1?' chambres disponibles':' chambre disponible'):'Indisponible')+' · du '+fr(s[0])+' au '+fr(s[1])}
 function refreshDispo(){var el=$('dispo');if(el)el.textContent=dispoTxt(cur())}
 d1.addEventListener('change',refreshDispo);d2.addEventListener('change',refreshDispo);
+var MSG_ERR='Impossible de vérifier la disponibilité pour le moment. Veuillez réessayer.';
+function chargerServeur(){return fetch('api/reservations.php',{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){CLIENT=d.client||'';CSRF=d.csrf;MAINT=d.maint;RES=d.res;CHARGE=1}).catch(function(){CHARGE=-1})}
+function api(body){var f=function(){throw new Error(MSG_ERR)};return fetch('api/reservations.php',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRF':CSRF},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.message||MSG_ERR);return d},f)},f)}
+chargerServeur().then(refreshDispo);
 function note(cls,html){
   var nt=$('notice');nt.className='notice on'+(cls?' '+cls:'');nt.innerHTML=html;
   nt.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
@@ -622,7 +626,7 @@ function note(cls,html){
 function recap(x,r){
   var s=x.statut==='Confirmée';
   return '<p><b>'+esc(r.name)+'</b> · chambre n° '+CH.filter(function(c){return c.id===x.ch})[0].numero+' · du '+fr(x.arr)+' au '+fr(x.dep)+'</p>'+
-    '<p>Statut : <b>'+x.statut+'</b> · hébergement '+money(x.heb)+' · payé '+money(paid(x))+' · solde '+money(x.heb-paid(x))+'</p>'+
+    '<p>Référence : <b>'+esc(x.ref||'')+'</b> · Statut : <b>'+x.statut+'</b> · hébergement '+money(x.heb)+' · payé '+money(paid(x))+' · solde '+money(x.heb-paid(x))+'</p>'+
     '<p>'+(s?'Acompte enregistré. Le solde peut être réglé par une seconde simulation ou à la réception.':'Chambre retenue jusqu’au '+new Date(x.exp).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})+'.')+' <i>Paiement simulé : aucune transaction réelle.</i></p>';
 }
 $('bk').addEventListener('submit',function(e){
@@ -635,8 +639,9 @@ $('bk').addEventListener('submit',function(e){
   }
   if(g>r.cap)err.push('Capacité maximale : '+r.cap+' personnes.');
   if(err.length){note('err',err.map(function(x){return '<p>'+x+'</p>'}).join(''));return}
+  if(CHARGE<1){note('err','<p>'+MSG_ERR+'</p>');chargerServeur().then(refreshDispo);return}
   var f=freeRooms(r.id,a,d);refreshDispo();
-  if(!f.length){note('err','<p><b>'+esc(r.name)+'</b> n’est pas disponible du '+fr(a)+' au '+fr(d)+'. Essayez d’autres dates ou une autre catégorie.</p>');return}
+  if(!f.length){note('err','<p>Cette suite n’est pas disponible pour les dates sélectionnées. Choisissez d’autres dates ou une autre suite.</p>');return}
   var c=calc(r,a,d);pending={r:r,ch:f[0],a:a,d:d,g:g,c:c};
   note('','<p><b>'+esc(r.name)+'</b> · chambre n° '+f[0].numero+' disponible · du '+fr(a)+' au '+fr(d)+' ('+c.n+(c.n>1?' nuits':' nuit')+') · '+g+(g>1?' voyageurs':' voyageur')+'</p>'+
     '<p>Hébergement : <b>'+money(c.h)+'</b> · acompte ('+PARAM.acompte+' %) : <b>'+money(c.ac)+'</b>'+(PRIX_TEST?' <i>(tarifs de test)</i>':'')+'</p>'+
@@ -644,22 +649,21 @@ $('bk').addEventListener('submit',function(e){
 });
 function mkRes(){
   var p=pending;if(!p||!CLIENT)return;
-  expire();
-  if(!isFree(p.ch.id,p.a,p.d)){note('err','<p>Cette chambre vient d’être réservée. Relancez la recherche.</p>');return}
-  curRes={user:CLIENT,cat:p.r.id,ch:p.ch.id,arr:p.a,dep:p.d,g:p.g,prix:p.r.price,heb:p.c.h,acompte:p.c.ac,statut:'En attente de paiement',exp:Date.now()+PARAM.delai*36e5,mine:1,pay:[]};
-  RES.push(curRes);persist();pending=null;refreshDispo();
-  note('',recap(curRes,p.r)+'<p>Simulation du paiement de l’acompte ('+money(curRes.acompte)+') — aucune donnée bancaire n’est demandée.</p>'+
-    '<p><button type="button" class="chip" id="payOk">Simuler un paiement réussi</button> <button type="button" class="chip" id="payKo">Simuler un échec</button></p>');
+  api({action:'creer',cat:p.r.id,arr:p.a,dep:p.d,g:p.g}).then(function(d){
+    curRes=d.reservation;RES.push(curRes);pending=null;refreshDispo();
+    note('',recap(curRes,p.r)+'<p>Simulation du paiement de l’acompte ('+money(curRes.acompte)+') — aucune donnée bancaire n’est demandée.</p>'+
+      '<p><button type="button" class="chip" id="payOk">Simuler un paiement réussi</button> <button type="button" class="chip" id="payKo">Simuler un échec</button></p>');
+  }).catch(function(e){note('err','<p>'+esc(e.message)+'</p>');chargerServeur().then(refreshDispo)});
 }
 function pay(ok){
-  var x=curRes;if(!x)return;expire();
-  if(x.statut!=='En attente de paiement'){note('err','<p>Cette réservation a expiré : l’acompte n’a pas été réglé dans le délai.</p>');return}
-  x.pay.push({type:'acompte',m:x.acompte,date:Date.now(),methode:'Simulation',ok:ok});
-  if(ok)x.statut='Confirmée';
-  persist();refreshDispo();
-  note(ok?'':'err',(ok?'':'<p><b>Échec du paiement simulé</b> : la réservation reste en attente.</p>')+recap(x,room(x.cat))+
-    (ok?'':'<p><button type="button" class="chip" id="payOk">Simuler un paiement réussi</button> <button type="button" class="chip" id="payKo">Simuler un échec</button></p>'));
+  var x=curRes;if(!x)return;
+  api({action:'payer',ref:x.ref,ok:ok}).then(function(d){
+    Object.assign(x,d.reservation);refreshDispo();
+    note(ok?'':'err',(ok?'':'<p><b>Échec du paiement simulé</b> : la réservation reste en attente.</p>')+recap(x,room(x.cat))+
+      (ok?'':'<p><button type="button" class="chip" id="payOk">Simuler un paiement réussi</button> <button type="button" class="chip" id="payKo">Simuler un échec</button></p>'));
+  }).catch(function(e){note('err','<p>'+esc(e.message)+'</p>');chargerServeur().then(refreshDispo)});
 }
+
 $('notice').addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b)return;
   if(b.id==='mkRes')mkRes();else if(b.id==='payOk')pay(true);else if(b.id==='payKo')pay(false);
