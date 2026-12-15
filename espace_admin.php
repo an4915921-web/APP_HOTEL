@@ -3,8 +3,9 @@ require __DIR__ . '/includes/auth.php';
 exiger_role(['administrateur']);
 require __DIR__ . '/includes/comptes_demo.php';
 require __DIR__ . '/includes/stockage.php';
-$roles = ['client', 'réceptionniste', 'administrateur'];
+require __DIR__ . '/includes/catalogue.php';
 
+// Annulation d'une réservation : la chambre redevient disponible.
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && jeton_valide() && isset($_POST['annuler'])) {
     $ref = is_string($_POST['annuler']) ? $_POST['annuler'] : '';
     try {
@@ -16,170 +17,191 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && jeton_valide() && isset($_POST['ann
             ecrire_json('reservations', $res);
         });
     } catch (Throwable $x) { error_log($x->getMessage()); }
-    header('Location: espace_admin.php');
+    header('Location: espace_admin.php#reservations');
     exit;
 }
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && jeton_valide()) {
-    // Pas de base de données pour l'instant : le changement de rôle n'est pas enregistré
-    header('Location: espace_admin.php');
-    exit;
-}
-$comptes = $comptes_demo;
+
 $erreur_donnees = false;
 try {
     $reservations = array_reverse(lire_json('reservations'));
-    $journal = array_reverse(array_slice(lire_json('journal'), -20));
+    $journal = array_reverse(lire_json('journal'));
 } catch (Throwable $x) {
     error_log($x->getMessage());
     $reservations = $journal = [];
     $erreur_donnees = true;
 }
+$cata = catalogue();
+$aujourdhui = date('Y-m-d');
+
+function fr_date(string $d): string { return date('d/m/Y', strtotime($d)); }
+function fcfa(int $n): string { return number_format($n, 0, ',', ' ') . ' FCFA'; }
+function nom_suite(string $cat): string { global $cata; return $cata[$cat]['nom'] ?? $cat; }
+function numero_chambre(string $ch): string {
+    global $cata;
+    // les identifiants contiennent des tirets (ex. superieure-jumeaux-1) : le numéro est après le dernier
+    $pos = strrpos($ch, '-');
+    $cat = $pos === false ? $ch : substr($ch, 0, $pos);
+    $k = $pos === false ? 0 : (int) substr($ch, $pos + 1);
+    $i = array_search($cat, array_keys($cata), true);
+    return $i === false ? $ch : (string) (($i + 1) * 100 + $k);
+}
+function paye(array $r): bool { return (bool) array_filter($r['pay'], fn($p) => $p['ok']); }
+
+$confirmees = array_filter($reservations, fn($r) => $r['statut'] === 'Confirmée');
+$arrivees = count(array_filter($confirmees, fn($r) => $r['arr'] === $aujourdhui));
+$departs = count(array_filter($confirmees, fn($r) => $r['dep'] === $aujourdhui));
+$connexions = array_values(array_filter($journal, fn($j) => $j['type'] === 'connexion réussie'));
+$clients = array_values(array_filter($comptes_demo, fn($c) => $c['role'] === 'client'));
+$par_mois = [];
+foreach ($confirmees as $r) { $m = substr($r['arr'], 0, 7); $par_mois[$m] = ($par_mois[$m] ?? 0) + 1; }
+ksort($par_mois);
+$par_mois = array_slice($par_mois, -6, 6, true);
+$max_mois = $par_mois ? max($par_mois) : 1;
+
+function ligne_reservation(array $r, bool $annulable): void { global $erreur_donnees; ?>
+    <div class="resa">
+        <p><b><?= e($r['ref']) ?></b> · <?= e($r['nom']) ?> <span class="mini">(<?= e($r['email']) ?>)</span><br>
+        <?= e(nom_suite($r['cat'])) ?>, chambre n° <?= e(numero_chambre($r['ch'])) ?> · du <?= e(fr_date($r['arr'])) ?> au <?= e(fr_date($r['dep'])) ?> · <?= (int) $r['g'] ?> voyageur(s)<br>
+        Statut : <b><?= e($r['statut']) ?></b> · acompte <?= e(fcfa((int) $r['acompte'])) ?> <?= paye($r) ? 'reçu (paiement simulé)' : 'non reçu' ?></p>
+        <?php if ($annulable && reservation_active($r)): ?>
+            <form method="post">
+                <input type="hidden" name="csrf" value="<?= e(jeton_csrf()) ?>">
+                <button type="submit" class="btn" name="annuler" value="<?= e($r['ref']) ?>">Annuler la réservation</button>
+            </form>
+        <?php endif; ?>
+    </div>
+<?php }
 ?>
 <!DOCTYPE html>
 <html lang="fr">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Administration</title><link rel="stylesheet" href="css/connexion.css"><style>
-/* Barre de navigation commune */
-@property --i{syntax:"<number>";inherits:true;initial-value:0}
-.tabbar,.tabbar *{box-sizing:border-box}
-.tabbar{line-height:normal;text-align:left}
-.tabbar{position:fixed;left:0;right:0;bottom:0;margin:0 auto;width:100%;z-index:50;padding-bottom:env(safe-area-inset-bottom,0px);
- filter:drop-shadow(0 -6px 18px rgba(169,148,130,0.38));
- transition:--i .55s cubic-bezier(.65,0,.25,1)}
-.tb-bg{position:absolute;inset:0;background:#F4EFE7;border-radius:26px 26px 0 0;
- -webkit-mask:radial-gradient(circle at calc((var(--i) + .5) * 100% / 6) 6px,transparent 37px,#A99482 38.5px);
- mask:radial-gradient(circle at calc((var(--i) + .5) * 100% / 6) 6px,transparent 37px,#A99482 38.5px)}
-.tb-bubble{position:absolute;top:-23px;left:calc((var(--i) + .5) * 100% / 6);width:58px;height:58px;margin-left:-29px;border-radius:50%;
- background:#DBC5A5;box-shadow:0 6px 14px rgba(169,148,130,0.55)}
-.tb-list{position:relative;display:flex;height:64px}
-.tb-list a{flex:1;position:relative;display:flex;align-items:center;justify-content:center;color:#111111;text-decoration:none;-webkit-tap-highlight-color:transparent;border-radius:14px}
-.tb-ico{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
- transition:transform .55s cubic-bezier(.65,0,.25,1),color .3s}
-.tb-list a:hover .tb-ico{color:#111111}
-.tb-list a[aria-current="page"] .tb-ico{transform:translateY(-26px);color:#111111}
-.tb-lab{position:absolute;left:-8px;right:-8px;bottom:7px;text-align:center;white-space:nowrap;font:500 10.5px Inter,sans-serif;letter-spacing:.02em;color:#111111;opacity:0;transform:translateY(4px);transition:opacity .35s ease,transform .35s ease}
-.tb-list a[aria-current="page"] .tb-lab{opacity:1;transform:none;transition-delay:.2s}
-@media(min-width:760px){.tabbar{width:min(560px,calc(100% - 40px))}}
-
-.tb-list a{margin:0}
-.tb-list a:focus-visible{outline:2px solid #A99482;outline-offset:-3px}
-body.avec-barre{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
-/* Page contact : l'espace va dans le pied de page */
-body.avec-barre.barre-pied{padding-bottom:0}
-body.barre-pied .site-footer{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
-@media(prefers-reduced-motion:reduce){.tabbar,.tb-ico,.tb-lab{transition:none}}
-
-/* Les styles des menus « nav » des pages ne doivent pas toucher la barre */
-nav.tabbar{display:block;gap:0}
-nav.tabbar .tb-list a{margin:0;text-transform:none}
-body.barre-pied footer{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
-</style></head>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration, Sofitel Hôtel Ivoire</title>
+<script>document.documentElement.className='js'</script>
+<style>
+:root{--c:#DBC5A5;--i:#F4EFE7;--t:#A99482;--n:#000;--g:linear-gradient(135deg,var(--c),var(--t))}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 12px;color:var(--n);font:15px/1.45 "Outfit",system-ui,sans-serif;min-height:100vh;
+background:radial-gradient(circle at 10% 10%,var(--i),transparent 45%),radial-gradient(circle at 90% 85%,var(--t),transparent 55%),var(--c) fixed}
+.panel{max-width:1040px;margin:auto;background:var(--i);border-radius:44px;padding:10px;container-type:inline-size}
+.hero{position:relative;aspect-ratio:840/265}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+nav{position:absolute;top:3%;left:1%;right:1%;height:25%;background:var(--i);border-radius:99px;display:flex;align-items:center;justify-content:space-between;padding:0 3%;gap:8px;overflow-x:auto}
+nav .logo{width:auto;height:90%;max-height:56px;object-fit:contain;margin-right:auto;flex:none}
+nav a{color:var(--n);text-decoration:none;border-bottom:3px solid transparent;padding:8px 6px;white-space:nowrap}
+nav a[aria-current]{border-color:var(--t);font-weight:600}
+button,input,select{font:inherit;color:var(--n)}
+.hi,.kpi{position:absolute}
+.hi{left:4%;top:40%}.hi a{color:var(--n);font-size:13px}.kpi{right:6%;top:36%;text-align:right}
+.big{font-size:clamp(26px,4.4cqw,46px);font-weight:300;display:block;line-height:1.1}
+main{margin-top:-9cqw;position:relative}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;padding:0 14px 20px}
+.cols>div:nth-child(2){padding-top:12cqw}
+.cols>div:not(:nth-child(2)){padding-top:10cqw}
+.view{padding:12cqw 20px 24px}
+.js .vue{display:none}.js .vue.actif{display:block}
+.card{border:1px solid var(--c);border-radius:20px;padding:16px;margin-bottom:14px;background:var(--i)}
+.card.tone{background:var(--g);border:0}
+h2{font-size:17px;margin:0 0 10px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--c)}
+.resa{padding:10px 0;border-bottom:1px solid var(--c)}.resa p{margin:0 0 8px}.mini{font-size:13px}
+.btn{background:var(--g);border:0;border-radius:99px;padding:10px 18px;cursor:pointer}
+.barres{display:flex;align-items:flex-end;gap:10px;height:110px}
+.barres div{flex:1;text-align:center;font-size:12px;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.barres i{display:block;width:100%;max-width:44px;margin:0 auto;background:var(--g);border-radius:8px 8px 0 0;min-height:4px}
+:focus-visible{outline:2px solid var(--n);outline-offset:2px}
+@media(max-width:720px){
+body{padding:8px}.panel{border-radius:28px}
+.hero{aspect-ratio:auto;background:var(--g);border-radius:22px 22px 50% 50%/22px 22px 40px 40px;padding:8px 8px 40px}
+.hero>svg{display:none}
+nav,.hi,.kpi{position:static;width:auto;text-align:center}
+nav{height:58px;margin-bottom:14px}.big{font-size:30px}.kpi{margin-top:12px}
+main{margin:0}.cols{grid-template-columns:1fr}.cols>div:nth-child(n){padding-top:0}.cols,.view{padding:16px 6px}}
+</style>
+</head>
 <body>
-<main class="panneau large">
-    <img class="logo" src="image/logo-symbole.png" alt="Logo">
-    <h1>Administration</h1>
-    <?php foreach ($comptes as $c): ?>
-        <form method="post">
-            <p><?= e($c['prenom']) ?> — <?= e($c['email']) ?></p>
-            <input type="hidden" name="csrf" value="<?= e(jeton_csrf()) ?>">
-            <input type="hidden" name="id" value="<?= (int) $c['id_utilisateur'] ?>">
-            <select name="role">
-                <?php foreach ($roles as $role): ?>
-                    <option <?= $role === $c['role'] ? 'selected' : '' ?>><?= e($role) ?></option>
-                <?php endforeach; ?>
-            </select>
-            <button type="submit">Changer le rôle</button>
-        </form>
-    <?php endforeach; ?>
-    <h2>Réservations</h2>
-    <?php if ($erreur_donnees): ?><p role="alert">Impossible de lire les données pour le moment.</p>
-    <?php elseif (!$reservations): ?><p>Aucune réservation pour le moment.</p><?php endif; ?>
-    <?php foreach ($reservations as $r): ?>
-        <form method="post">
-            <p><b><?= e($r['ref']) ?></b> — <?= e($r['nom']) ?> (<?= e($r['email']) ?>)<br>
-            <?= e($r['cat']) ?>, chambre <?= e($r['ch']) ?> — du <?= e($r['arr']) ?> au <?= e($r['dep']) ?>, <?= (int) $r['g'] ?> voyageur(s)<br>
-            Statut : <b><?= e($r['statut']) ?></b> — acompte de <?= (int) $r['acompte'] ?> FCFA <?= array_filter($r['pay'], fn($p) => $p['ok']) ? 'reçu (paiement simulé)' : 'non reçu' ?></p>
-            <?php if (reservation_active($r)): ?>
-                <input type="hidden" name="csrf" value="<?= e(jeton_csrf()) ?>">
-                <button type="submit" name="annuler" value="<?= e($r['ref']) ?>">Annuler la réservation</button>
-            <?php endif; ?>
-        </form>
-    <?php endforeach; ?>
-    <h2>Connexions récentes</h2>
-    <?php if (!$journal): ?><p>Aucune connexion enregistrée.</p><?php endif; ?>
-    <?php foreach ($journal as $j): ?>
-        <p><?= e($j['date']) ?> — <?= e($j['type']) ?> : <?= e($j['email']) ?></p>
-    <?php endforeach; ?>
-    <form method="post" action="deconnexion.php">
-        <input type="hidden" name="csrf" value="<?= e(jeton_csrf()) ?>">
-        <button type="submit" class="valider">Se déconnecter</button>
-    </form>
-</main>
-<script>
-// Barre de navigation
-(function () {
-  document.body.insertAdjacentHTML('beforeend', `
-<nav class="tabbar" id="tabbar" aria-label="Navigation principale">
-  <div class="tb-bg" aria-hidden="true"></div>
-  <span class="tb-bubble" aria-hidden="true"></span>
-  <div class="tb-list">
-    <a href="index.html" aria-label="Accueil">
-      <svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>
-      <span class="tb-lab" aria-hidden="true">Accueil</span>
-    </a>
-    <a href="suites.html" aria-label="Suites">
-      <svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6v12"/><path d="M3 14h18v4"/><path d="M11 14V9h7.5a2.5 2.5 0 0 1 2.5 2.5V14"/><circle cx="7" cy="10.8" r="1.8"/></svg>
-      <span class="tb-lab" aria-hidden="true">Suites</span>
-    </a>
-    <a href="restaurants.html" aria-label="Restaurants">
-      <svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3v5.5a3 3 0 0 0 6 0V3"/><path d="M8.5 3v18"/><path d="M17 21V3c-2.2 1.2-3.5 3.8-3.5 7v4H17"/></svg>
-      <span class="tb-lab" aria-hidden="true">Restaurants</span>
-    </a>
-    <a href="bien-etre.html" aria-label="Bien-être">
-      <svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20c-3.5-1.5-5.5-4.5-5.5-8 2.2.6 4.2 2.4 5.5 5 1.3-2.6 3.3-4.4 5.5-5 0 3.5-2 6.5-5.5 8z"/><path d="M12 17c-1.6-2-2.2-4.6-1.5-8 .4-1.6 1-2.8 1.5-3.5.5.7 1.1 1.9 1.5 3.5.7 3.4.1 6-1.5 8z"/></svg>
-      <span class="tb-lab" aria-hidden="true">Bien-être</span>
-    </a>
-    <a href="contact.html" aria-label="Contacts">
-      <svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-      <span class="tb-lab" aria-hidden="true">Contacts</span>
-    </a>
-    <a href="connexion.php" aria-label="Connexion">
-      <svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg>
-      <span class="tb-lab" aria-hidden="true">Connexion</span>
-    </a>
-  </div>
+<div class="panel">
+<header class="hero">
+<svg viewBox="0 0 840 265" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#DBC5A5"/><stop offset="1" stop-color="#A99482"/></linearGradient></defs>
+<path fill="url(#g)" d="M0 40Q0 0 40 0H800Q840 0 840 40V155Q840 180 815 180H575C535 180 530 205 505 230C460 275 380 275 335 230C310 205 305 180 265 180H25Q0 180 0 155Z"/></svg>
+<nav id="nav" aria-label="Administration">
+<img class="logo" src="image/logo-symbole.png" alt="Logo Sofitel Hôtel Ivoire">
+<a href="#tableau-de-bord">Tableau de bord</a><a href="#reservations">Réservations</a><a href="#clients">Clients</a><a href="#employes">Employés</a><a href="#parametres">Paramètres</a>
 </nav>
-`);
-  var tb = document.getElementById('tabbar');
-  var tabs = [].slice.call(tb.querySelectorAll('.tb-list a'));
-  var page = location.pathname.split('/').pop();
-  var numeros = { 'restaurants.html': 2, 'bien-etre.html': 3, 'contact.html': 4 };
-  var actif = page in numeros ? numeros[page] : 5; // 5 = Connexion et espaces des comptes
+<div class="hi"><strong>Sofitel Hôtel Ivoire</strong><br><a href="index.html">Retour au site</a></div>
+<div class="kpi">Réservations confirmées<span class="big"><?= count($confirmees) ?></span></div>
+</header>
+<main>
+<?php if ($erreur_donnees): ?><p role="alert" class="view">Impossible de lire les données pour le moment. Rechargez la page.</p><?php endif; ?>
 
-  function choisir(i) {
-    tabs.forEach(function (a, k) {
-      if (k === i) a.setAttribute('aria-current', 'page');
-      else a.removeAttribute('aria-current');
-    });
-    tb.style.setProperty('--i', i);
+<section id="tableau-de-bord" class="vue actif"><div class="cols">
+  <div>
+    <section class="card tone"><h2>Aujourd’hui</h2>
+      <div class="row">Arrivées<b><?= $arrivees ?></b></div><div class="row">Départs<b><?= $departs ?></b></div></section>
+    <section class="card"><h2>Équipe et clients</h2>
+      <div class="row">Employés actifs<b>0</b></div><div class="row">Comptes clients<b><?= count($clients) ?></b></div></section>
+  </div>
+  <div>
+    <section class="card"><h2>Réservations par mois</h2>
+      <?php if (!$par_mois): ?><p>Aucune réservation confirmée à représenter.</p><?php else: ?>
+      <div class="barres"><?php foreach ($par_mois as $m => $n): ?><div><b><?= $n ?></b><i style="height:<?= (int) round($n / $max_mois * 70) ?>%"></i><?= e(substr($m, 5, 2) . '/' . substr($m, 0, 4)) ?></div><?php endforeach; ?></div>
+      <?php endif; ?></section>
+    <section class="card"><h2>Dernières réservations</h2>
+      <?php if (!$reservations): ?><p>Aucune réservation pour le moment.</p><?php endif; ?>
+      <?php foreach (array_slice($reservations, 0, 5) as $r): ligne_reservation($r, false); endforeach; ?></section>
+  </div>
+  <div>
+    <section class="card"><h2>Inscriptions et connexions</h2>
+      <?php if (!$connexions): ?><p>Aucune activité enregistrée.</p><?php endif; ?>
+      <?php foreach (array_slice($connexions, 0, 8) as $j): ?><div class="row"><span><?= e($j['email']) ?></span><span class="mini"><?= e(fr_date($j['date']) . ' ' . substr($j['date'], 11, 5)) ?></span></div><?php endforeach; ?></section>
+  </div>
+</div></section>
+
+<section id="reservations" class="vue view">
+  <div class="card"><h2>Réservations</h2>
+    <?php if (!$reservations): ?><p>Aucune réservation pour le moment.</p><?php endif; ?>
+    <?php foreach ($reservations as $r): ligne_reservation($r, true); endforeach; ?></div>
+</section>
+
+<section id="clients" class="vue view">
+  <div class="card"><h2>Comptes clients</h2>
+    <?php if (!$clients): ?><p>Aucun compte client.</p><?php endif; ?>
+    <?php foreach ($clients as $c):
+        $der = '';
+        foreach ($connexions as $j) { if (strcasecmp($j['email'], $c['email']) === 0) { $der = $j['date']; break; } }
+        $nb = count(array_filter($reservations, fn($r) => $r['uid'] === $c['id_utilisateur'])); ?>
+      <div class="resa"><p><b><?= e($c['prenom'] . ' ' . $c['nom']) ?></b> · <?= e($c['email']) ?><br>
+      Inscription : non enregistrée · Compte de démonstration, non confirmé<br>
+      Dernière connexion : <?= $der ? e(fr_date($der) . ' ' . substr($der, 11, 5)) : 'aucune' ?> · Réservations : <?= $nb ?></p></div>
+    <?php endforeach; ?>
+    <p class="mini">Les inscriptions de vrais clients apparaîtront ici lorsque l’inscription sera activée.</p></div>
+</section>
+
+<section id="employes" class="vue view">
+  <div class="card"><h2>Employés</h2><p>Aucun employé enregistré. Les fiches du personnel et les horaires restent à créer.</p></div>
+</section>
+
+<section id="parametres" class="vue view">
+  <div class="card"><h2>Accès à l’administration</h2>
+    <?php foreach ($comptes_demo as $c): ?><div class="row"><span><?= e($c['prenom']) ?> · <?= e($c['email']) ?></span><b><?= e($c['role']) ?></b></div><?php endforeach; ?>
+    <p class="mini">Les rôles ne peuvent pas être modifiés depuis cette page pour l’instant. Aucun nouvel inscrit ne devient administrateur automatiquement.</p></div>
+  <div class="card"><h2>Session</h2>
+    <form method="post" action="deconnexion.php"><input type="hidden" name="csrf" value="<?= e(jeton_csrf()) ?>"><button type="submit" class="btn">Se déconnecter</button></form></div>
+</section>
+</main>
+</div>
+<script>
+(function(){
+  var vues=[].slice.call(document.querySelectorAll('.vue')),liens=[].slice.call(document.querySelectorAll('#nav a'));
+  function montrer(){
+    var h=(location.hash||'#tableau-de-bord').slice(1);
+    if(!vues.some(function(v){return v.id===h}))h='tableau-de-bord';
+    vues.forEach(function(v){v.classList.toggle('actif',v.id===h)});
+    liens.forEach(function(a){a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   }
-
-  tb.style.transition = 'none';
-  choisir(actif);
-  tb.offsetWidth;
-  tb.style.transition = '';
-  document.body.classList.add('avec-barre');
-
-  var calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  tabs.forEach(function (a, i) {
-    a.addEventListener('click', function (e) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-      e.preventDefault();
-      choisir(i);
-      setTimeout(function () { location.href = a.getAttribute('href'); }, calme ? 0 : 480);
-    });
-  });
-  window.addEventListener('pageshow', function () { choisir(actif); });
-})();</script>
+  addEventListener('hashchange',montrer);montrer();
+})();
+</script>
 </body>
 </html>
