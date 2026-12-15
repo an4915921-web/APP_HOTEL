@@ -1,6 +1,15 @@
 <?php
 require __DIR__ . '/includes/auth.php';
 exiger_role(['client', 'réceptionniste', 'administrateur']);
+require __DIR__ . '/includes/stockage.php';
+require __DIR__ . '/includes/catalogue.php';
+$mes = [];
+try {
+    foreach (array_reverse(lire_json('reservations')) as $r) {
+        if ($r['uid'] === $_SESSION['id']) $mes[] = $r;
+    }
+} catch (Throwable $x) { error_log($x->getMessage()); }
+$cata = catalogue();
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -51,6 +60,16 @@ body.barre-pied footer{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px
         <img class="logo" src="image/logo-symbole.png" alt="Logo">
         <h1>Bienvenue <?= e($_SESSION['prenom']) ?></h1>
         <p>Votre rôle : <?= e($_SESSION['role']) ?></p>
+        <?php if ($_SESSION['role'] === 'client'): ?>
+            <h2>Mes réservations</h2>
+            <?php if (!$mes): ?><p>Aucune réservation. <a href="suites.html">Voir les suites</a></p><?php endif; ?>
+            <?php foreach ($mes as $r): $statut = ($r['statut'] === 'En attente de paiement' && !reservation_active($r)) ? 'Expirée' : $r['statut']; ?>
+                <p><b><?= e($r['ref']) ?></b> · <?= e($cata[$r['cat']]['nom'] ?? $r['cat']) ?><br>
+                du <?= e(date('d/m/Y', strtotime($r['arr']))) ?> au <?= e(date('d/m/Y', strtotime($r['dep']))) ?> · <?= (int) $r['g'] ?> voyageur(s)<br>
+                Statut : <b><?= e($statut) ?></b> · acompte <?= e(number_format((int) $r['acompte'], 0, ',', ' ')) ?> FCFA
+                <?php if ($statut === 'En attente de paiement'): ?><br>Chambre retenue jusqu’au <?= e(date('d/m/Y H:i', (int) ($r['exp'] / 1000))) ?> : réglez l’acompte à la réception.<?php endif; ?></p>
+            <?php endforeach; ?>
+        <?php endif; ?>
         <form method="post" action="deconnexion.php">
             <input type="hidden" name="csrf" value="<?= e(jeton_csrf()) ?>">
             <button type="submit" class="valider">Se déconnecter</button>

@@ -1,8 +1,8 @@
 <?php
 require __DIR__ . '/includes/auth.php';
 exiger_role(['réceptionniste']);
-require __DIR__ . '/includes/comptes_demo.php';
-$clients = array_filter($comptes_demo, fn($c) => $c['role'] === 'client');
+require __DIR__ . '/includes/utilisateurs.php';
+$clients = array_filter(utilisateurs_lire(), fn($c) => $c['role'] === 'client');
 ?>
 <!DOCTYPE html>
 <html lang="fr">

@@ -2,6 +2,7 @@
 require __DIR__ . '/../includes/auth.php';
 require __DIR__ . '/../includes/stockage.php';
 require __DIR__ . '/../includes/catalogue.php';
+require __DIR__ . '/../includes/config.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -98,10 +99,13 @@ try {
             return $r;
         });
         if ($nouvelle === null) repondre(409, ['message' => MSG_COMPLET]);
-        repondre(200, ['reservation' => $nouvelle]);
+        repondre(200, ['reservation' => $nouvelle, 'mode' => MODE_PAIEMENT]);
     }
 
     if (($in['action'] ?? '') === 'payer') {
+        if (MODE_PAIEMENT !== 'simulation') {
+            repondre(403, ['message' => 'Le paiement en ligne n’est pas activé. Réglez l’acompte à la réception : l’hôtel confirmera votre réservation.']);
+        }
         $ref = is_string($in['ref'] ?? null) ? $in['ref'] : '';
         $ok = ($in['ok'] ?? false) === true;
         $retour = avec_verrou(function () use ($ref, $ok) {

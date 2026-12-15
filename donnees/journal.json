@@ -1,27 +1,17 @@
 [
     {
-        "type": "test",
-        "email": "test@test.ci",
-        "date": "2026-12-15 11:11:20"
+        "type": "création administrateur",
+        "email": "judicael864@gmail.com",
+        "date": "2026-12-15 14:12:51"
+    },
+    {
+        "type": "inscription",
+        "email": "an4915921@gmail.com",
+        "date": "2026-12-15 14:19:53"
     },
     {
         "type": "connexion réussie",
-        "email": "client@demo.ci",
-        "date": "2026-12-15 11:13:22"
-    },
-    {
-        "type": "connexion réussie",
-        "email": "admin@demo.ci",
-        "date": "2026-12-15 11:32:45"
-    },
-    {
-        "type": "connexion réussie",
-        "email": "admin@demo.ci",
-        "date": "2026-12-15 11:42:11"
-    },
-    {
-        "type": "connexion réussie",
-        "email": "admin@demo.ci",
-        "date": "2026-12-15 11:53:19"
+        "email": "an4915921@gmail.com",
+        "date": "2026-12-15 14:57:13"
     }
 ]

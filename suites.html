@@ -651,6 +651,12 @@ function mkRes(){
   var p=pending;if(!p||!CLIENT)return;
   api({action:'creer',cat:p.r.id,arr:p.a,dep:p.d,g:p.g}).then(function(d){
     curRes=d.reservation;RES.push(curRes);pending=null;refreshDispo();
+    if(d.mode!=='simulation'){
+      note('','<p><b>'+esc(p.r.name)+'</b> · chambre n° '+CH.filter(function(c){return c.id===curRes.ch})[0].numero+' · du '+fr(curRes.arr)+' au '+fr(curRes.dep)+'</p>'+
+        '<p>Référence : <b>'+esc(curRes.ref)+'</b> · Statut : <b>'+curRes.statut+'</b></p>'+
+        '<p>Chambre retenue jusqu’au '+new Date(curRes.exp).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})+'. Réglez l’acompte de <b>'+money(curRes.acompte)+'</b> à la réception en indiquant votre référence : l’hôtel confirmera alors votre réservation. Retrouvez-la dans <a href="accueil.php">votre espace</a>.</p>');
+      return;
+    }
     note('',recap(curRes,p.r)+'<p>Simulation du paiement de l’acompte ('+money(curRes.acompte)+') — aucune donnée bancaire n’est demandée.</p>'+
       '<p><button type="button" class="chip" id="payOk">Simuler un paiement réussi</button> <button type="button" class="chip" id="payKo">Simuler un échec</button></p>');
   }).catch(function(e){note('err','<p>'+esc(e.message)+'</p>');chargerServeur().then(refreshDispo)});

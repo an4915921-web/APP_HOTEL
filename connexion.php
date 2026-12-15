@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . '/includes/auth.php';
 require __DIR__ . '/includes/stockage.php';
+require __DIR__ . '/includes/utilisateurs.php';
 $erreur = '';
 $email = '';
 
@@ -13,27 +14,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL) || $mdp === '') {
         $erreur = 'Saisissez un e-mail valide et un mot de passe.';
     } else {
-        require __DIR__ . '/includes/comptes_demo.php';
-        $compte = null;
-        foreach ($comptes_demo as $c) {
-            if (strcasecmp($c['email'], $email) === 0) { $compte = $c; }
+        try {
+            if (connexion_bloquee($email)) {
+                $erreur = 'Trop de tentatives. Réessayez dans 15 minutes.';
+            } else {
+                $compte = utilisateur_par_email($email);
+                // password_verify est toujours exécuté (même sans compte) pour un temps de réponse constant
+                $ok = password_verify($mdp, $compte['mdp'] ?? HASH_FACTICE) && $compte && ($compte['actif'] ?? true);
+                if ($ok) {
+                    session_regenerate_id(true);
+                    connexion_reussie($email);
+                    $_SESSION['id'] = $compte['id_utilisateur'];
+                    $_SESSION['prenom'] = $compte['prenom'];
+                    $_SESSION['nom'] = $compte['nom'];
+                    $_SESSION['email'] = $compte['email'];
+                    $_SESSION['role'] = $compte['role'];
+                    $_SESSION['activite'] = time();
+                    try { journaliser('connexion réussie', $compte['email']); } catch (Throwable $x) { error_log($x->getMessage()); }
+                    $pages = ['administrateur' => 'espace_admin.php', 'réceptionniste' => 'espace_reception.php'];
+                    header('Location: ' . ($pages[$compte['role']] ?? 'accueil.php'));
+                    exit;
+                }
+                connexion_echec($email);
+                $erreur = 'E-mail ou mot de passe incorrect.';
+            }
+        } catch (Throwable $x) {
+            error_log('connexion.php : ' . $x->getMessage());
+            $erreur = 'Connexion impossible pour le moment. Réessayez.';
         }
-
-        if ($compte && hash_equals(MOT_DE_PASSE_DEMO, $mdp)) {
-            session_regenerate_id(true);
-            $_SESSION['id'] = $compte['id_utilisateur'];
-            $_SESSION['nom'] = $compte['nom'];
-$_SESSION['email'] = $compte['email'];
-try { journaliser('connexion réussie', $compte['email']); } catch (Throwable $x) { error_log($x->getMessage()); }
-            $_SESSION['prenom'] = $compte['prenom'];
-            $_SESSION['role'] = $compte['role'];
-            $_SESSION['activite'] = time();
-            $pages = ['administrateur' => 'espace_admin.php',
-                      'réceptionniste' => 'espace_reception.php'];
-            header('Location: ' . ($pages[$compte['role']] ?? 'accueil.php'));
-            exit;
-        }
-        $erreur = 'E-mail ou mot de passe incorrect.';
     }
 }
 ?>
