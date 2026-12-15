@@ -1,0 +1,27 @@
+[
+    {
+        "ref": "SIV-7ED287A4",
+        "uid": 3,
+        "email": "client@demo.ci",
+        "nom": "Client Demo",
+        "cat": "prestige",
+        "ch": "prestige-1",
+        "arr": "2026-12-15",
+        "dep": "2026-12-16",
+        "g": 2,
+        "heb": 280000,
+        "acompte": 84000,
+        "statut": "Annulée",
+        "exp": 1797420228000,
+        "pay": [
+            {
+                "type": "acompte",
+                "m": 84000,
+                "date": 1797333834000,
+                "methode": "Simulation",
+                "ok": true
+            }
+        ],
+        "creee": "2026-12-15 11:23:48"
+    }
+]
