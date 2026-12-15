@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . '/includes/auth.php';
-
+require __DIR__ . '/includes/stockage.php';
 $erreur = '';
 $email = '';
 
@@ -22,6 +22,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($compte && hash_equals(MOT_DE_PASSE_DEMO, $mdp)) {
             session_regenerate_id(true);
             $_SESSION['id'] = $compte['id_utilisateur'];
+            $_SESSION['nom'] = $compte['nom'];
+$_SESSION['email'] = $compte['email'];
+try { journaliser('connexion réussie', $compte['email']); } catch (Throwable $x) { error_log($x->getMessage()); }
             $_SESSION['prenom'] = $compte['prenom'];
             $_SESSION['role'] = $compte['role'];
             $_SESSION['activite'] = time();
