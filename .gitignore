@@ -1,4 +1,5 @@
 desktop.ini
 Thumbs.db
 .env
-config/database.php
+config/database.phpdonnees/tentatives.json
+donnees/utilisateurs.json
