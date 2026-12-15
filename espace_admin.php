@@ -1,10 +1,65 @@
 <?php
 require __DIR__ . '/includes/auth.php';
-exiger_role(['administrateur']);
-require __DIR__ . '/includes/comptes_demo.php';
+// TEST LOCAL : sur votre ordinateur (localhost), pas de connexion demandée.
+// Sur Internet, la connexion administrateur reste obligatoire.
+if (!in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)) {
+    exiger_role(['administrateur']);
+}
 require __DIR__ . '/includes/stockage.php';
 require __DIR__ . '/includes/catalogue.php';
+require __DIR__ . '/includes/utilisateurs.php';
 
+// Création d'un compte du personnel (réceptionniste ou administrateur).
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['nouvel_employe'])) {
+    $f = [];
+    foreach (['prenom', 'nom', 'email', 'telephone', 'mdp', 'role'] as $c) {
+        $f[$c] = is_string($_POST[$c] ?? null) ? $_POST[$c] : '';
+    }
+    $email = trim($f['email']);
+    if (!jeton_valide()) {
+        $msg = 'La page a expiré. Réessayez.';
+    } elseif (trim($f['prenom']) === '' || trim($f['nom']) === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $msg = 'Remplissez le prénom, le nom et un e-mail valide.';
+    } elseif (!in_array($f['role'], ['réceptionniste', 'administrateur'], true)) {
+        $msg = 'Rôle invalide.';
+    } elseif (strlen($f['mdp']) < 10 || strlen($f['mdp']) > 72) {
+        $msg = 'Le mot de passe doit avoir entre 10 et 72 caractères.';
+    } else {
+        try {
+            $c = creer_compte($f['role'], $f['prenom'], $f['nom'], $email, $f['telephone'], $f['mdp']);
+            if ($c === null) {
+                $msg = 'Cet e-mail est déjà utilisé.';
+            } else {
+                try { journaliser('création compte ' . $f['role'], $c['email']); } catch (Throwable $x) { error_log($x->getMessage()); }
+                $msg = 'Compte créé pour ' . $c['email'] . '. Transmettez-lui son mot de passe de façon sécurisée.';
+            }
+        } catch (Throwable $x) {
+            error_log($x->getMessage());
+            $msg = 'Création impossible pour le moment.';
+        }
+    }
+    $_SESSION['msg_employe'] = $msg;
+    header('Location: espace_admin.php#employes');
+    exit;
+}
+// Confirmation de l'acompte reçu (réception, Mobile Money, virement...) : la réservation devient « Confirmée ».
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && jeton_valide() && isset($_POST['confirmer'])) {
+    $ref = is_string($_POST['confirmer']) ? $_POST['confirmer'] : '';
+    try {
+        avec_verrou(function () use ($ref) {
+            $res = lire_json('reservations');
+            foreach ($res as &$r) {
+                if ($r['ref'] === $ref && $r['statut'] === 'En attente de paiement' && reservation_active($r)) {
+                    $r['pay'][] = ['type' => 'acompte', 'm' => $r['acompte'], 'date' => time() * 1000, 'methode' => 'Confirmé par ' . ($_SESSION['email'] ?? 'le personnel'), 'ok' => true];
+                    $r['statut'] = 'Confirmée';
+                }
+            }
+            ecrire_json('reservations', $res);
+        });
+    } catch (Throwable $x) { error_log($x->getMessage()); }
+    header('Location: espace_admin.php#reservations');
+    exit;
+}
 // Annulation d'une réservation : la chambre redevient disponible.
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && jeton_valide() && isset($_POST['annuler'])) {
     $ref = is_string($_POST['annuler']) ? $_POST['annuler'] : '';
@@ -21,13 +76,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && jeton_valide() && isset($_POST['ann
     exit;
 }
 
+$msg_employe = $_SESSION['msg_employe'] ?? '';
+unset($_SESSION['msg_employe']);
 $erreur_donnees = false;
 try {
     $reservations = array_reverse(lire_json('reservations'));
     $journal = array_reverse(lire_json('journal'));
+    $utilisateurs = utilisateurs_lire();
 } catch (Throwable $x) {
     error_log($x->getMessage());
-    $reservations = $journal = [];
+    $reservations = $journal = $utilisateurs = [];
     $erreur_donnees = true;
 }
 $cata = catalogue();
@@ -51,7 +109,8 @@ $confirmees = array_filter($reservations, fn($r) => $r['statut'] === 'Confirmée
 $arrivees = count(array_filter($confirmees, fn($r) => $r['arr'] === $aujourdhui));
 $departs = count(array_filter($confirmees, fn($r) => $r['dep'] === $aujourdhui));
 $connexions = array_values(array_filter($journal, fn($j) => $j['type'] === 'connexion réussie'));
-$clients = array_values(array_filter($comptes_demo, fn($c) => $c['role'] === 'client'));
+$clients = array_reverse(array_values(array_filter($utilisateurs, fn($c) => $c['role'] === 'client')));
+$personnel = array_values(array_filter($utilisateurs, fn($c) => $c['role'] !== 'client'));
 $par_mois = [];
 foreach ($confirmees as $r) { $m = substr($r['arr'], 0, 7); $par_mois[$m] = ($par_mois[$m] ?? 0) + 1; }
 ksort($par_mois);
@@ -62,10 +121,13 @@ function ligne_reservation(array $r, bool $annulable): void { global $erreur_don
     <div class="resa">
         <p><b><?= e($r['ref']) ?></b> · <?= e($r['nom']) ?> <span class="mini">(<?= e($r['email']) ?>)</span><br>
         <?= e(nom_suite($r['cat'])) ?>, chambre n° <?= e(numero_chambre($r['ch'])) ?> · du <?= e(fr_date($r['arr'])) ?> au <?= e(fr_date($r['dep'])) ?> · <?= (int) $r['g'] ?> voyageur(s)<br>
-        Statut : <b><?= e($r['statut']) ?></b> · acompte <?= e(fcfa((int) $r['acompte'])) ?> <?= paye($r) ? 'reçu (paiement simulé)' : 'non reçu' ?></p>
+        Statut : <b><?= e($r['statut']) ?></b> · acompte <?= e(fcfa((int) $r['acompte'])) ?> <?= paye($r) ? 'reçu' : 'non reçu' ?></p>
         <?php if ($annulable && reservation_active($r)): ?>
             <form method="post">
                 <input type="hidden" name="csrf" value="<?= e(jeton_csrf()) ?>">
+                <?php if ($r['statut'] === 'En attente de paiement'): ?>
+                    <button type="submit" class="btn" name="confirmer" value="<?= e($r['ref']) ?>">Acompte reçu : confirmer</button>
+                <?php endif; ?>
                 <button type="submit" class="btn" name="annuler" value="<?= e($r['ref']) ?>">Annuler la réservation</button>
             </form>
         <?php endif; ?>
@@ -140,7 +202,7 @@ main{margin:0}.cols{grid-template-columns:1fr}.cols>div:nth-child(n){padding-top
     <section class="card tone"><h2>Aujourd’hui</h2>
       <div class="row">Arrivées<b><?= $arrivees ?></b></div><div class="row">Départs<b><?= $departs ?></b></div></section>
     <section class="card"><h2>Équipe et clients</h2>
-      <div class="row">Employés actifs<b>0</b></div><div class="row">Comptes clients<b><?= count($clients) ?></b></div></section>
+      <div class="row">Employés actifs<b><?= count($personnel) ?></b></div><div class="row">Comptes clients<b><?= count($clients) ?></b></div></section>
   </div>
   <div>
     <section class="card"><h2>Réservations par mois</h2>
@@ -171,21 +233,35 @@ main{margin:0}.cols{grid-template-columns:1fr}.cols>div:nth-child(n){padding-top
         $der = '';
         foreach ($connexions as $j) { if (strcasecmp($j['email'], $c['email']) === 0) { $der = $j['date']; break; } }
         $nb = count(array_filter($reservations, fn($r) => $r['uid'] === $c['id_utilisateur'])); ?>
-      <div class="resa"><p><b><?= e($c['prenom'] . ' ' . $c['nom']) ?></b> · <?= e($c['email']) ?><br>
-      Inscription : non enregistrée · Compte de démonstration, non confirmé<br>
-      Dernière connexion : <?= $der ? e(fr_date($der) . ' ' . substr($der, 11, 5)) : 'aucune' ?> · Réservations : <?= $nb ?></p></div>
-    <?php endforeach; ?>
-    <p class="mini">Les inscriptions de vrais clients apparaîtront ici lorsque l’inscription sera activée.</p></div>
+      <div class="resa"><p><b><?= e($c['prenom'] . ' ' . $c['nom']) ?></b> · <?= e($c['email']) ?><?= !empty($c['telephone']) ? ' · ' . e($c['telephone']) : '' ?><br>
+      Inscrit le <?= e(fr_date($c['cree'])) ?> · Dernière connexion : <?= $der ? e(fr_date($der) . ' ' . substr($der, 11, 5)) : 'aucune' ?> · Réservations : <?= $nb ?></p></div>
+    <?php endforeach; ?></div>
 </section>
 
 <section id="employes" class="vue view">
-  <div class="card"><h2>Employés</h2><p>Aucun employé enregistré. Les fiches du personnel et les horaires restent à créer.</p></div>
+  <div class="card"><h2>Employés</h2>
+    <?php if ($msg_employe): ?><p role="status"><b><?= e($msg_employe) ?></b></p><?php endif; ?>
+    <?php foreach ($personnel as $c): ?>
+      <div class="row"><span><?= e($c['prenom'] . ' ' . $c['nom']) ?> · <?= e($c['email']) ?></span><b><?= e($c['role']) ?></b></div>
+    <?php endforeach; ?></div>
+  <div class="card"><h2>Ajouter un employé</h2>
+    <form method="post" autocomplete="off">
+      <input type="hidden" name="csrf" value="<?= e(jeton_csrf()) ?>">
+      <input type="hidden" name="nouvel_employe" value="1">
+      <p><label>Prénom <input type="text" name="prenom" maxlength="80" required></label></p>
+      <p><label>Nom <input type="text" name="nom" maxlength="80" required></label></p>
+      <p><label>E-mail <input type="email" name="email" maxlength="190" required></label></p>
+      <p><label>Téléphone <input type="tel" name="telephone" maxlength="30"></label></p>
+      <p><label>Mot de passe (10 caractères minimum) <input type="password" name="mdp" minlength="10" maxlength="72" required></label></p>
+      <p><label>Rôle <select name="role"><option value="réceptionniste">Réceptionniste</option><option value="administrateur">Administrateur</option></select></label></p>
+      <button type="submit" class="btn">Créer le compte</button>
+    </form></div>
 </section>
 
 <section id="parametres" class="vue view">
   <div class="card"><h2>Accès à l’administration</h2>
-    <?php foreach ($comptes_demo as $c): ?><div class="row"><span><?= e($c['prenom']) ?> · <?= e($c['email']) ?></span><b><?= e($c['role']) ?></b></div><?php endforeach; ?>
-    <p class="mini">Les rôles ne peuvent pas être modifiés depuis cette page pour l’instant. Aucun nouvel inscrit ne devient administrateur automatiquement.</p></div>
+    <?php foreach ($personnel as $c): ?><div class="row"><span><?= e($c['prenom']) ?> · <?= e($c['email']) ?></span><b><?= e($c['role']) ?></b></div><?php endforeach; ?>
+    <p class="mini">Les nouveaux inscrits sont toujours des clients. Les comptes du personnel se créent dans l’onglet Employés.</p></div>
   <div class="card"><h2>Session</h2>
     <form method="post" action="deconnexion.php"><input type="hidden" name="csrf" value="<?= e(jeton_csrf()) ?>"><button type="submit" class="btn">Se déconnecter</button></form></div>
 </section>

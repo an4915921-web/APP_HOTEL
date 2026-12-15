@@ -2,3 +2,5 @@ desktop.ini
 Thumbs.db
 .env
 config/database.php
+donnees/*.json
+donnees/*.tmp

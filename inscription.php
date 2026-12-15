@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/includes/auth.php';
+require __DIR__ . '/includes/utilisateurs.php';
 
 $erreur = '';
 $v = [];
@@ -12,15 +13,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!jeton_valide()) {
         $erreur = 'La page a expiré. Réessayez.';
     } elseif (trim($v['prenom']) === '' || trim($v['nom']) === ''
-        || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 190) {
         $erreur = 'Remplissez le prénom, le nom et un e-mail valide.';
     } elseif (strlen($v['mdp']) < 8 || strlen($v['mdp']) > 72) {
         $erreur = 'Le mot de passe doit avoir entre 8 et 72 caractères.';
     } elseif ($v['mdp'] !== $v['confirmation']) {
         $erreur = 'Les deux mots de passe sont différents.';
     } else {
-        // Pas de base de données pour l'instant : le compte n'est pas enregistré
-        $erreur = 'Inscription indisponible pour le moment.';
+        try {
+            $compte = creer_client($v['prenom'], $v['nom'], $email, $v['telephone'], $v['mdp']);
+            if ($compte === null) {
+                $erreur = 'Un compte existe déjà avec cet e-mail. Connectez-vous.';
+            } else {
+                try { journaliser('inscription', $compte['email']); } catch (Throwable $x) { error_log($x->getMessage()); }
+                header('Location: connexion.php?inscrit=1');
+                exit;
+            }
+        } catch (Throwable $x) {
+            error_log('inscription.php : ' . $x->getMessage());
+            $erreur = 'Inscription impossible pour le moment. Réessayez.';
+        }
     }
 }
 ?>
