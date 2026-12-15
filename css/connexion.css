@@ -7,8 +7,8 @@ body {
     justify-content: center;
     padding: 24px 16px;
     font-family: "Segoe UI", sans-serif;
-    color: #fff;
-    background: #0e1f3d url("../image/hotel-fond.jpg") center / cover fixed;
+    color: #F4EFE7;
+    background: #A99482 url("../image/hotel-fond.jpg") center / cover fixed;
 }
 .panneau {
     width: 100%;
@@ -16,7 +16,7 @@ body {
     padding: 28px;
     text-align: center;
     background: rgba(10, 22, 46, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(244,239,231,0.35);
     border-radius: 6px;
 }
 .logo { width: 110px; }
@@ -26,14 +26,22 @@ input {
     margin: 4px 0 14px;
     padding: 12px;
     font: inherit;
-    color: #fff;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: #F4EFE7;
+    background: rgba(244,239,231,0.12);
+    border: 1px solid rgba(244,239,231,0.5);
 }
 button { font: inherit; padding: 10px; border: 0; cursor: pointer; }
-#voir { color: #fff; background: rgba(255, 255, 255, 0.2); }
-a { color: #f3d98a; margin: 14px 0; }
-.valider { background: #fff; color: #111; }
-.valider:hover { background: #f3d98a; }
+#voir { color: #F4EFE7; background: rgba(244,239,231,0.2); }
+a { color: #F4EFE7; margin: 14px 0; }
+.valider { background: #F4EFE7; color: #111111; }
+.valider:hover { background: #DBC5A5; }
 .panneau.large { max-width: 640px; overflow-wrap: anywhere; }
 select { padding: 10px; margin-bottom: 6px; }
+
+/* Couleurs du site : #DBC5A5, #F4EFE7, #A99482 */
+.panneau { color: #111111; background: rgba(244,239,231,0.94); border-color: #A99482; }
+input, select { color: #111111; background: #F4EFE7; border: 1px solid #A99482; }
+#voir, button { color: #111111; background: #F4EFE7; border: 1px solid #A99482; }
+a { color: #111111; }
+.valider { color: #111111; background: #DBC5A5; border: 1px solid #A99482; }
+.valider:hover { background: #A99482; }
