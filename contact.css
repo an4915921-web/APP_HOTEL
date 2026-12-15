@@ -1,13 +1,13 @@
 /* SOFITEL ABIDJAN HÔTEL IVOIRE — PAGE CONTACT */
 
 :root {
-    --gold: #b08d44;
-    --gold-light: #c9a55a;
-    --ink: #0b1014;
-    --cream: #f4efe6;
-    --ivory: #f8f3e6;
-    --white: #fff;
-    --line: rgba(176, 141, 68, 0.25);
+    --gold: #A99482;
+    --gold-light: #DBC5A5;
+    --ink: #111111;
+    --cream: #F4EFE7;
+    --ivory: #F4EFE7;
+    --white: #F4EFE7;
+    --line: rgba(169,148,130,0.25);
     --serif: "Playfair Display", Georgia, serif;
     --sans: "Inter", Arial, sans-serif;
 }
@@ -43,7 +43,7 @@ a {
     justify-content: space-between;
     gap: 20px;
     color: var(--ivory);
-    background: var(--ink);
+    background: #A99482;
 }
 
 .brand {
@@ -109,7 +109,7 @@ a {
             rgba(8, 12, 16, .24)
         ),
         url("image/aja_p_4555-02_11by5.webp") center 48% / cover no-repeat,
-        #20272a;
+        #A99482;
 }
 
 .hero-content {
@@ -146,7 +146,7 @@ a {
 .hero-intro {
     max-width: 510px;
     margin: 24px 0 30px;
-    color: rgba(255, 255, 255, .82);
+    color: rgba(244,239,231,0.82);
     font-size: 15px;
 }
 
@@ -177,7 +177,7 @@ a {
     position: absolute;
     right: clamp(20px, 5vw, 76px);
     bottom: 24px;
-    color: rgba(255, 255, 255, .7);
+    color: rgba(244,239,231,0.7);
     font-size: 9px;
     letter-spacing: .22em;
 }
@@ -206,7 +206,7 @@ a {
 .section-intro {
     max-width: 440px;
     margin: 22px 0 34px;
-    color: #646966;
+    color: #111111;
     font-size: 14px;
 }
 
@@ -244,12 +244,12 @@ a {
 
 .detail-item p {
     margin: 0;
-    color: #666d69;
+    color: #111111;
     font-size: 13px;
 }
 
 .detail-item a {
-    color: #4d554f;
+    color: #111111;
     text-decoration-color: var(--gold);
     text-underline-offset: 4px;
 }
@@ -257,7 +257,7 @@ a {
 .detail-item small {
     display: block;
     margin-top: 5px;
-    color: #969994;
+    color: #111111;
     font-size: 10px;
 }
 
@@ -265,7 +265,7 @@ a {
 
 .form-card {
     padding: clamp(26px, 4vw, 48px);
-    border: 1px solid rgba(176, 141, 68, .22);
+    border: 1px solid rgba(169,148,130,0.22);
     background: var(--ivory);
     box-shadow: 0 18px 55px rgba(20, 24, 22, .08);
 }
@@ -276,7 +276,7 @@ a {
 
 .form-intro {
     margin: 14px 0 28px;
-    color: #777b76;
+    color: #111111;
     font-size: 12px;
 }
 
@@ -297,7 +297,7 @@ a {
 }
 
 .field label {
-    color: #333b37;
+    color: #111111;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: .04em;
@@ -313,11 +313,11 @@ a {
     width: 100%;
     min-height: 48px;
     padding: 12px 13px;
-    border: 1px solid #ded8ca;
+    border: 1px solid #DBC5A5;
     border-radius: 2px;
     outline: none;
     color: var(--ink);
-    background: rgba(255, 255, 255, .72);
+    background: rgba(244,239,231,0.72);
     font: 400 13px var(--sans);
     transition: border-color .2s, box-shadow .2s, background .2s;
 }
@@ -332,7 +332,7 @@ a {
 .field textarea:focus {
     border-color: var(--gold);
     background: var(--white);
-    box-shadow: 0 0 0 3px rgba(176, 141, 68, .12);
+    box-shadow: 0 0 0 3px rgba(169,148,130,0.12);
 }
 
 .submit-button {
@@ -344,7 +344,7 @@ a {
     border: 1px solid var(--gold);
     border-radius: 2px;
     color: var(--ivory);
-    background: var(--ink);
+    background: #A99482;
     font: 600 11px var(--sans);
     letter-spacing: .09em;
     text-transform: uppercase;
@@ -360,7 +360,7 @@ a {
 
 .form-note {
     margin: -7px 0 0;
-    color: #8b8a82;
+    color: #111111;
     font-size: 10px;
 }
 
@@ -369,7 +369,7 @@ a {
 .location-section {
     padding: 82px clamp(24px, 7vw, 100px) 90px;
     color: var(--ivory);
-    background: var(--ink);
+    background: #A99482;
     text-align: center;
 }
 
@@ -383,7 +383,7 @@ a {
 
 .location-heading > p:last-child {
     margin: 14px 0 0;
-    color: rgba(248, 243, 230, .68);
+    color: rgba(244,239,231,0.68);
     font-size: 13px;
 }
 
@@ -436,7 +436,7 @@ a {
     width: min(900px, 100%);
     min-height: 24px;
     margin: 0 auto 16px;
-    color: rgba(248, 243, 230, .78);
+    color: rgba(244,239,231,0.78);
     font-size: 12px;
 }
 
@@ -445,8 +445,8 @@ a {
     height: 440px;
     margin: 0 auto;
     overflow: hidden;
-    border: 1px solid rgba(201, 165, 90, .45);
-    background: #e8e4dc;
+    border: 1px solid rgba(219,197,165,0.45);
+    background: #F4EFE7;
     box-shadow: 0 18px 45px rgba(0, 0, 0, .28);
     text-align: left;
 }
@@ -459,7 +459,7 @@ a {
 .map-disclaimer {
     max-width: 900px;
     margin: 13px auto 0;
-    color: rgba(248, 243, 230, .48);
+    color: rgba(244,239,231,0.48);
     font-size: 10px;
 }
 
@@ -468,7 +468,7 @@ a {
 .site-footer {
     padding: 38px 20px 30px;
     color: var(--ivory);
-    background: #070b0e;
+    background: #A99482;
     text-align: center;
 }
 
@@ -478,12 +478,12 @@ a {
 
 .site-footer > p {
     margin: 13px 0 22px;
-    color: rgba(248, 243, 230, .65);
+    color: rgba(244,239,231,0.65);
     font: italic 15px var(--serif);
 }
 
 .site-footer > small {
-    color: rgba(248, 243, 230, .42);
+    color: rgba(244,239,231,0.42);
     font-size: 9px;
     letter-spacing: .04em;
 }
@@ -595,3 +595,6 @@ a {
         height: 350px;
     }
 }
+
+/* Couleurs du site : #DBC5A5, #F4EFE7, #A99482 */
+:root { --gold: #A99482; --gold-light: #DBC5A5; --cream: #F4EFE7; --ivory: #F4EFE7; --line: rgba(169,148,130,0.4); }
