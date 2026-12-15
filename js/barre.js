@@ -13,11 +13,11 @@
       <svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6v12"/><path d="M3 14h18v4"/><path d="M11 14V9h7.5a2.5 2.5 0 0 1 2.5 2.5V14"/><circle cx="7" cy="10.8" r="1.8"/></svg>
       <span class="tb-lab" aria-hidden="true">Suites</span>
     </a>
-    <a href="index.html#restaurants" aria-label="Restaurants">
+    <a href="restaurants.html" aria-label="Restaurants">
       <svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3v5.5a3 3 0 0 0 6 0V3"/><path d="M8.5 3v18"/><path d="M17 21V3c-2.2 1.2-3.5 3.8-3.5 7v4H17"/></svg>
       <span class="tb-lab" aria-hidden="true">Restaurants</span>
     </a>
-    <a href="index.html#Bien-être" aria-label="Bien-être">
+    <a href="bien-etre.html" aria-label="Bien-être">
       <svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20c-3.5-1.5-5.5-4.5-5.5-8 2.2.6 4.2 2.4 5.5 5 1.3-2.6 3.3-4.4 5.5-5 0 3.5-2 6.5-5.5 8z"/><path d="M12 17c-1.6-2-2.2-4.6-1.5-8 .4-1.6 1-2.8 1.5-3.5.5.7 1.1 1.9 1.5 3.5.7 3.4.1 6-1.5 8z"/></svg>
       <span class="tb-lab" aria-hidden="true">Bien-être</span>
     </a>
@@ -35,7 +35,8 @@
   var tb = document.getElementById('tabbar');
   var tabs = [].slice.call(tb.querySelectorAll('.tb-list a'));
   var page = location.pathname.split('/').pop();
-  var actif = page === 'contact.html' ? 4 : 5; // 5 = Connexion et espaces des comptes
+  var numeros = { 'restaurants.html': 2, 'bien-etre.html': 3, 'contact.html': 4 };
+  var actif = page in numeros ? numeros[page] : 5; // 5 = Connexion et espaces des comptes
 
   function choisir(i) {
     tabs.forEach(function (a, k) {
