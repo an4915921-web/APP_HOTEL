@@ -2,14 +2,38 @@
 require __DIR__ . '/includes/auth.php';
 exiger_role(['administrateur']);
 require __DIR__ . '/includes/comptes_demo.php';
+require __DIR__ . '/includes/stockage.php';
 $roles = ['client', 'réceptionniste', 'administrateur'];
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && jeton_valide() && isset($_POST['annuler'])) {
+    $ref = is_string($_POST['annuler']) ? $_POST['annuler'] : '';
+    try {
+        avec_verrou(function () use ($ref) {
+            $res = lire_json('reservations');
+            foreach ($res as &$r) {
+                if ($r['ref'] === $ref && reservation_active($r)) { $r['statut'] = 'Annulée'; }
+            }
+            ecrire_json('reservations', $res);
+        });
+    } catch (Throwable $x) { error_log($x->getMessage()); }
+    header('Location: espace_admin.php');
+    exit;
+}
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && jeton_valide()) {
     // Pas de base de données pour l'instant : le changement de rôle n'est pas enregistré
     header('Location: espace_admin.php');
     exit;
 }
 $comptes = $comptes_demo;
+$erreur_donnees = false;
+try {
+    $reservations = array_reverse(lire_json('reservations'));
+    $journal = array_reverse(array_slice(lire_json('journal'), -20));
+} catch (Throwable $x) {
+    error_log($x->getMessage());
+    $reservations = $journal = [];
+    $erreur_donnees = true;
+}
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -66,6 +90,25 @@ body.barre-pied footer{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px
             </select>
             <button type="submit">Changer le rôle</button>
         </form>
+    <?php endforeach; ?>
+    <h2>Réservations</h2>
+    <?php if ($erreur_donnees): ?><p role="alert">Impossible de lire les données pour le moment.</p>
+    <?php elseif (!$reservations): ?><p>Aucune réservation pour le moment.</p><?php endif; ?>
+    <?php foreach ($reservations as $r): ?>
+        <form method="post">
+            <p><b><?= e($r['ref']) ?></b> — <?= e($r['nom']) ?> (<?= e($r['email']) ?>)<br>
+            <?= e($r['cat']) ?>, chambre <?= e($r['ch']) ?> — du <?= e($r['arr']) ?> au <?= e($r['dep']) ?>, <?= (int) $r['g'] ?> voyageur(s)<br>
+            Statut : <b><?= e($r['statut']) ?></b> — acompte de <?= (int) $r['acompte'] ?> FCFA <?= array_filter($r['pay'], fn($p) => $p['ok']) ? 'reçu (paiement simulé)' : 'non reçu' ?></p>
+            <?php if (reservation_active($r)): ?>
+                <input type="hidden" name="csrf" value="<?= e(jeton_csrf()) ?>">
+                <button type="submit" name="annuler" value="<?= e($r['ref']) ?>">Annuler la réservation</button>
+            <?php endif; ?>
+        </form>
+    <?php endforeach; ?>
+    <h2>Connexions récentes</h2>
+    <?php if (!$journal): ?><p>Aucune connexion enregistrée.</p><?php endif; ?>
+    <?php foreach ($journal as $j): ?>
+        <p><?= e($j['date']) ?> — <?= e($j['type']) ?> : <?= e($j['email']) ?></p>
     <?php endforeach; ?>
     <form method="post" action="deconnexion.php">
         <input type="hidden" name="csrf" value="<?= e(jeton_csrf()) ?>">
