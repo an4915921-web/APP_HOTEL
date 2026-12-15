@@ -1,0 +1,12 @@
+[
+    {
+        "type": "test",
+        "email": "test@test.ci",
+        "date": "2026-12-15 11:11:20"
+    },
+    {
+        "type": "connexion réussie",
+        "email": "client@demo.ci",
+        "date": "2026-12-15 11:13:22"
+    }
+]
