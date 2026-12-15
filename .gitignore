@@ -3,3 +3,4 @@ Thumbs.db
 .env
 config/database.phpdonnees/tentatives.json
 donnees/utilisateurs.json
+donnees/tentatives.json
